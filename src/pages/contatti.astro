@@ -6,7 +6,7 @@ const bookHref = '/prenota/'; // always via Prenota, so the privacy gate is show
 // Only channels that exist are listed; the rest stay off the page until provided
 const channels = contactChannels();
 ---
-<Page title="Contatti e orari | Prevenzione e Salute – Via Piacenza 4, Milano" description="Studio medico presso GetFIT, Via Piacenza 4, 20135 Milano, primo piano. Orari, indirizzo, indicazioni per raggiungerci e prenotazione online." kicker="Contatti" heading="Contatti e orari">
+<Page title="Contatti e orari | Prevenzione e Salute – Via Piacenza 4, Milano" description="Studio medico presso GetFIT, Via Piacenza 4, 20135 Milano, primo piano. Orari, indirizzo e indicazioni per raggiungerci." kicker="Contatti" heading="Contatti e orari">
   <section class="sec" aria-labelledby="dove-h">
     <div class="container">
       <div class="sec-head"><h2 id="dove-h">Dove</h2></div>
@@ -30,8 +30,14 @@ const channels = contactChannels();
             {channels.map((c) => <div><dt>{c.label}</dt><dd><a href={c.href}>{c.value}</a></dd></div>)}
           </dl>
         )}
-        <p class:list={{ 'mt-6': channels.length > 0 }}>Per fissare un appuntamento scelga giorno e orario nel calendario online.</p>
-        <div class="actions"><a class="btn btn-primary btn-lg" href={bookHref} data-primary-cta>Prenota online <Icon name="arrow" size={20} /></a></div>
+        {site.onlineBookingPaused ? (
+          <p class:list={{ 'mt-6': channels.length > 0 }}>Le prenotazioni online sono temporaneamente sospese.</p>
+        ) : (
+          <>
+            <p class:list={{ 'mt-6': channels.length > 0 }}>Per fissare un appuntamento scelga giorno e orario nel calendario online.</p>
+            <div class="actions"><a class="btn btn-primary btn-lg" href={bookHref} data-primary-cta>Prenota online <Icon name="arrow" size={20} /></a></div>
+          </>
+        )}
       </div>
     </div>
   </section>

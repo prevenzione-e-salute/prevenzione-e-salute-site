@@ -7,7 +7,7 @@ import PriceList from '../components/PriceList.astro';
 import Icon from '../components/Icon.astro';
 import { site, serviceInfo, clinicSchema } from '../data/site.js';
 
-const bookHref = '/prenota/'; // always via Prenota, so the privacy gate is shown first
+const bookHref = site.onlineBookingPaused ? '/contatti/' : '/prenota/';
 const audience = [
   'Iscritti in palestra e corsi fitness',
   'Sportivi amatoriali: corsa, ciclismo, padel, nuoto',
@@ -15,7 +15,7 @@ const audience = [
   'Palestre, associazioni e aziende',
 ];
 const steps = [
-  ({ 'wa+tel': 'Prenoti online, su WhatsApp o per telefono.', wa: 'Prenoti online o su WhatsApp.', tel: 'Prenoti online o per telefono.', none: 'Prenoti online scegliendo giorno e orario.' })[site.whatsapp && site.phone ? 'wa+tel' : site.whatsapp ? 'wa' : site.phone ? 'tel' : 'none'],
+  site.onlineBookingPaused ? 'Per informazioni contatti lo studio.' : ({ 'wa+tel': 'Prenoti online, su WhatsApp o per telefono.', wa: 'Prenoti online o su WhatsApp.', tel: 'Prenoti online o per telefono.', none: 'Prenoti online scegliendo giorno e orario.' })[site.whatsapp && site.phone ? 'wa+tel' : site.whatsapp ? 'wa' : site.phone ? 'tel' : 'none'],
   "Si presenti con documento d'identità e tessera sanitaria.",
   'La visita dura circa 10 minuti.',
   "Il certificato viene rilasciato al termine della visita, se il medico conferma l'idoneità.",
@@ -23,7 +23,7 @@ const steps = [
 ---
 <Base
   title="Certificato medico sportivo a Milano – €50 | Prevenzione e Salute"
-  description="Certificato medico sportivo non agonistico a €50 a Milano, nello studio dentro GetFIT in Via Piacenza 4. Visita di circa 10 minuti, prenotazione online."
+  description={site.onlineBookingPaused ? 'Certificato medico sportivo non agonistico a €50 a Milano, presso GetFIT in Via Piacenza 4. Visita di circa 10 minuti.' : 'Certificato medico sportivo non agonistico a €50 a Milano, nello studio dentro GetFIT in Via Piacenza 4. Visita di circa 10 minuti, prenotazione online.'}
   schema={clinicSchema(Astro.site)}>
   <Header />
   <main id="main" tabindex="-1">
@@ -45,8 +45,8 @@ const steps = [
           <div><dt>Da portare</dt><dd>Documento d'identità e tessera sanitaria</dd></div>
         </dl>
         <div class="hero__cta">
-          <a class="btn btn-primary btn-lg btn-block" href={`${bookHref}?servizio=certificato`} data-primary-cta>Prenoti la visita <Icon name="arrow" size={20} /></a>
-          <p class="small muted">Prenotazione online anche per il certificato ludico-motorio e le visite specialistiche.</p>
+          <a class="btn btn-primary btn-lg btn-block" href={site.onlineBookingPaused ? bookHref : `${bookHref}?servizio=certificato`} data-primary-cta>{site.onlineBookingPaused ? 'Contatti' : 'Prenoti la visita'} <Icon name="arrow" size={20} /></a>
+          <p class="small muted">{site.onlineBookingPaused ? 'Le prenotazioni online sono temporaneamente sospese.' : 'Prenotazione online anche per il certificato ludico-motorio e le visite specialistiche.'}</p>
         </div>
       </div>
     </div>

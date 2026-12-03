@@ -3,14 +3,14 @@ import Page from '../layouts/Page.astro';
 import PriceList from '../components/PriceList.astro';
 import FaqItem from '../components/FaqItem.astro';
 import Icon from '../components/Icon.astro';
-import { serviceInfo } from '../data/site.js';
-const bookHref = '/prenota/'; // always via Prenota, so the privacy gate is shown first
+import { site, serviceInfo } from '../data/site.js';
+const bookHref = site.onlineBookingPaused ? '/contatti/' : '/prenota/';
 const faq = [
   ['Quanto dura il certificato?', 'Il certificato non agonistico e quello ludico-motorio valgono 12 mesi dalla data di rilascio.'],
   ['Quanto dura la visita per il certificato?', "Circa 10 minuti. Il certificato viene rilasciato al termine della visita, se il medico conferma l'idoneità."],
   ["Che differenza c'è con il certificato agonistico?", "L'agonistico serve per le gare ufficiali delle federazioni e richiede una visita dal medico specialista in medicina dello sport. Lo studio non rilascia il certificato agonistico."],
   ["Che differenza c'è tra certificato non agonistico e ludico-motorio?", "Il non agonistico serve per lo sport praticato con società e associazioni sportive affiliate al CONI e per le attività parascolastiche. Il ludico-motorio riguarda l'attività fisica amatoriale e ricreativa, ad esempio in palestra, quando la struttura lo richiede."],
-  ['Posso venire senza prenotazione?', "Sì, negli orari di apertura, ma la prenotazione online garantisce l'orario."],
+  ['Posso venire senza prenotazione?', site.onlineBookingPaused ? 'Per informazioni sulla disponibilità contatti lo studio.' : "Sì, negli orari di apertura, ma la prenotazione online garantisce l'orario."],
   ['Anche per bambini e ragazzi?', 'Sì, con la presenza di un genitore o tutore.'],
 ];
 const faqSchema = {
@@ -26,8 +26,8 @@ const faqSchema = {
       <div class="sec-body">
         <PriceList items={serviceInfo} detailed>
           {serviceInfo.map((s) => (
-            <a slot={s.id} class="arrow-link" href={`${bookHref}?servizio=${s.id}`}>
-              {s.id === 'specialistica' ? 'Prenoti una visita specialistica' : 'Prenoti questo certificato'} <Icon name="arrow" size={18} />
+            <a slot={s.id} class="arrow-link" href={site.onlineBookingPaused ? bookHref : `${bookHref}?servizio=${s.id}`}>
+              {site.onlineBookingPaused ? 'Contatti' : s.id === 'specialistica' ? 'Prenoti una visita specialistica' : 'Prenoti questo certificato'} <Icon name="arrow" size={18} />
             </a>
           ))}
         </PriceList>
@@ -44,7 +44,7 @@ const faqSchema = {
           <li>Eventuali referti o esami recenti</li>
           <li>Per i minori: presenza di un genitore o tutore</li>
         </ul>
-        <div class="actions"><a class="btn btn-primary btn-lg" href={bookHref} data-primary-cta>Prenota online <Icon name="arrow" size={20} /></a></div>
+        <div class="actions"><a class="btn btn-primary btn-lg" href={bookHref} data-primary-cta>{site.onlineBookingPaused ? 'Contatti' : 'Prenota online'} <Icon name="arrow" size={20} /></a></div>
       </div>
     </div>
   </section>

@@ -41,6 +41,8 @@ export const site = {
   openingHours,
   hours: openingHours.map((h) => `${h.label} ${h.opens}–${h.closes}`).join(' · '),
   certificatePrice: 50,
+  // Public website only. The Medaid account and existing appointments are unchanged.
+  onlineBookingPaused: true,
   medaidBooking: {
     enabled: true,
     url: 'https://medaid.it/professionista/prevenzione-e-salute/prenota/',
@@ -91,8 +93,8 @@ export const serviceInfo = [
   },
   {
     id: 'specialistica', title: 'Visite mediche specialistiche', price: 'Su richiesta',
-    summary: 'Visite con medici specialisti presso lo studio, prenotabili online.',
-    details: 'Visite con medici specialisti presso lo studio. Si prenotano online scegliendo «Visita medica specialistica» nella pagina Prenota.',
+    summary: site.onlineBookingPaused ? 'Visite con medici specialisti presso lo studio.' : 'Visite con medici specialisti presso lo studio, prenotabili online.',
+    details: site.onlineBookingPaused ? 'Visite con medici specialisti presso lo studio. Per informazioni contatti lo studio.' : 'Visite con medici specialisti presso lo studio. Si prenotano online scegliendo «Visita medica specialistica» nella pagina Prenota.',
   },
 ];
 

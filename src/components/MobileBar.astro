@@ -1,6 +1,6 @@
 ---
 import { site, booking } from '../data/site.js';
-const bookHref = '/prenota/'; // always via Prenota, so the privacy gate is shown first
+const bookHref = site.onlineBookingPaused ? '/contatti/' : '/prenota/';
 // WhatsApp / Chiama appear only once the real number is in site.js
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
 const tel = site.phone ? `tel:${site.phone}` : '';
@@ -9,12 +9,12 @@ const onBooking = Astro.url.pathname.startsWith('/prenota');
 const items = [!onBooking && 'book', wa && 'wa', tel && 'tel'].filter(Boolean);
 // A lone Prenota carries a one-line recap of the certificate, so the bar says what is being booked
 const cert = booking.services.find((s) => s.id === 'certificato');
-const recap = items.length === 1 && items[0] === 'book' && cert;
+const recap = !site.onlineBookingPaused && items.length === 1 && items[0] === 'book' && cert;
 ---
 {items.length > 0 ? (
   <nav class:list={['mbar', { 'mbar--recap': recap }]} aria-label="Azioni rapide" data-mbar>
     {recap && <p class="mbar__recap"><strong>{cert.price} · circa {cert.minutes} min</strong><span>Certificati sportivi</span></p>}
-    {!onBooking && <a href={recap ? `${bookHref}?servizio=${cert.id}` : bookHref} class="btn btn-primary">Prenota</a>}
+    {!onBooking && <a href={recap ? `${bookHref}?servizio=${cert.id}` : bookHref} class="btn btn-primary">{site.onlineBookingPaused ? 'Contatti' : 'Prenota'}</a>}
     {wa && <a href={wa} class="btn">WhatsApp</a>}
     {tel && <a href={tel} class="btn">Chiama</a>}
   </nav>
