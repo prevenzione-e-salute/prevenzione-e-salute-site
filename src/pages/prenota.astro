@@ -5,7 +5,7 @@ import { medaidBookingEnabled } from '../data/medaid-booking.js';
 import BookingForm from '../components/BookingForm.astro';
 import MedaidBooking from '../components/MedaidBooking.astro';
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
-const paused = site.onlineBookingPaused;
+const paused = site.onlineBookingPaused || (medaidBookingEnabled && !site.medaidBooking.embedEnabled);
 const intro = paused ? 'Per informazioni contatti lo studio. Gli appuntamenti già confermati restano validi.' : medaidBookingEnabled
   ? 'Scelga la prestazione e l’orario nel calendario di Medaid.'
   : 'Scelga servizio, giorno e orario. Riceverà una conferma via email.';

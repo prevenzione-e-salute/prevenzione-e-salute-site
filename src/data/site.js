@@ -45,6 +45,7 @@ export const site = {
   onlineBookingPaused: true,
   medaidBooking: {
     enabled: true,
+    embedEnabled: false,
     url: 'https://medaid.it/professionista/prevenzione-e-salute/prenota/',
   },
   showEnglish: false, // set to true once the English pages exist
