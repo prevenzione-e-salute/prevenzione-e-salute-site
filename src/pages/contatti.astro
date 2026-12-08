@@ -14,7 +14,7 @@ const channels = contactChannels();
         <dl class="facts">
           <div><dt>Indirizzo</dt><dd>{site.address}</dd></div>
           <div><dt>Studio</dt><dd>{site.venue}</dd></div>
-          <div><dt>Orari</dt><dd>{site.hours || 'In arrivo'}</dd></div>
+          <div><dt>Disponibilità</dt><dd>{site.availability}</dd></div>
         </dl>
         <a class="arrow-link" href={site.mapsUrl}><Icon name="pin" size={18} /> Indicazioni stradali su Google Maps</a>
       </div>

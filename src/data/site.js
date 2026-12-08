@@ -1,10 +1,3 @@
-// Opening hours. Feeds both the text on the site and the structured data for Google.
-// days use schema.org names (Monday..Sunday); label is what visitors read.
-const openingHours = [
-  { label: 'Lun–Ven', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '11:00', closes: '18:30' },
-  { label: 'Sab', days: ['Saturday'], opens: '11:00', closes: '14:00' },
-];
-
 // Single source of truth for practical info. Change it here, it updates everywhere.
 export const site = {
   name: 'Prevenzione e Salute',
@@ -38,8 +31,7 @@ export const site = {
   rea: 'MI-2814915',
   shareCapital: '€ 1.000 i.v.',
   pec: 'prevenzioneesalutesrls@tutelapec.it',
-  openingHours,
-  hours: openingHours.map((h) => `${h.label} ${h.opens}–${h.closes}`).join(' · '),
+  availability: 'Visite su appuntamento presso GetFIT Via Piacenza. Per conoscere la disponibilità, contattaci.',
   certificatePrice: 50,
   // Public website only. The Medaid account and existing appointments are unchanged.
   onlineBookingPaused: true,
@@ -119,12 +111,6 @@ export const clinicSchema = (siteUrl) => {
       addressCountry: 'IT',
     },
     hasMap: site.mapsUrl,
-    openingHoursSpecification: site.openingHours.map((h) => ({
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: h.days,
-      opens: h.opens,
-      closes: h.closes,
-    })),
     priceRange: `€${site.certificatePrice}`,
     makesOffer: [
       { '@type': 'Offer', name: 'Certificato medico per attività sportiva non agonistica', price: site.certificatePrice, priceCurrency: 'EUR' },
