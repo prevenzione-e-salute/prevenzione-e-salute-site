@@ -13,13 +13,13 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
     <p class="lead">{t.lead}</p>
     <p class="price"><strong>€{site.certificatePrice}</strong> · {t.validity}</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/prenota/">{t.book}</a>
+      <a class="btn btn-primary" href={site.onlineBookingPaused ? `mailto:${site.email}` : '/prenota/'}>{t.book}</a>
       {wa && <a class="btn" href={wa}>WhatsApp</a>}
       {site.phone && <a class="btn" href={`tel:${site.phone}`}>{t.call}</a>}
     </div>
     <p class="soon">{t.soon}</p>
     <address>
-      <strong>{lang === 'it' ? site.venue : site.venueEn}</strong><br />
+      <strong>{site.venue}</strong><br />
       {site.address}<br />
       <a href={site.mapsUrl}>{t.map}</a>
     </address>

@@ -1,7 +1,7 @@
 ---
 import { site } from '../data/site.js';
 import Icon from './Icon.astro';
-const bookHref = site.onlineBookingPaused ? '/contatti/' : '/prenota/';
+const bookHref = '/prenota/';
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const onBooking = path.startsWith('/prenota');
 const links = [
@@ -20,7 +20,7 @@ const current = (href) => (path === href ? 'page' : undefined);
     </nav>
     <div class="tools">
       <!-- On Prenota the form is the action: no second Prenota competing with it -->
-      {!onBooking && <a class="btn btn-primary book" href={bookHref}>{site.onlineBookingPaused ? 'Contatti' : 'Prenota'}</a>}
+      {!onBooking && !site.onlineBookingPaused && <a class="btn btn-primary book" href={bookHref}>Prenota</a>}
       <!-- Mobile menu: native popover. The browser handles open/close, aria-expanded, Esc and tap-outside; no JavaScript -->
       <button type="button" class="menu__toggle" popovertarget="site-menu">
         <span>Menu</span>

@@ -1,10 +1,14 @@
 // Single source of truth for practical info. Change it here, it updates everywhere.
+const street = 'Viale Abruzzi 66';
+const address = `${street}, Milano`;
+const venue = 'La Studioteca';
+
 export const site = {
   name: 'Prevenzione e Salute',
-  address: 'Via Piacenza 4, 20135 Milano',
-  venue: 'presso GetFIT, primo piano',
-  venueEn: 'inside GetFIT – first floor',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=GetFIT+Via+Piacenza+4+Milano',
+  address,
+  venue,
+  street,
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
   // Contact channels: leave empty until they really work. An empty field is hidden on the
   // site and left out of the structured data; filling it in shows it everywhere at once.
   phone: '',      // TODO once the number is bought, e.g. '+39 02 1234 5678'
@@ -31,9 +35,10 @@ export const site = {
   rea: 'MI-2814915',
   shareCapital: '€ 1.000 i.v.',
   pec: 'prevenzioneesalutesrls@tutelapec.it',
-  availability: 'Visite su appuntamento presso GetFIT Via Piacenza. Per conoscere la disponibilità, contattaci.',
+  availability: 'Il venerdì, su appuntamento. Per conoscere gli orari disponibili, contatti lo studio.',
   certificatePrice: 50,
   // Public website only. The Medaid account and existing appointments are unchanged.
+  // Verify the Friday agenda and confirmation address before reopening.
   onlineBookingPaused: true,
   medaidBooking: {
     enabled: true,
@@ -101,11 +106,10 @@ export const clinicSchema = (siteUrl) => {
     url: new URL('/', siteUrl).href,
     image: new URL('/og-image.png', siteUrl).href,
     logo: new URL('/logo.png', siteUrl).href, // Google needs a raster logo, not SVG
-    description: 'Studio medico presso GetFIT a Milano: certificato medico per attività sportiva non agonistica, certificato per attività ludico-motoria, visite mediche specialistiche.',
+    description: `Studio medico presso ${venue} a Milano: certificato medico per attività sportiva non agonistica, certificato per attività ludico-motoria, visite mediche specialistiche.`,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Via Piacenza 4, primo piano (c/o GetFIT)',
-      postalCode: '20135',
+      streetAddress: street,
       addressLocality: 'Milano',
       addressRegion: 'MI',
       addressCountry: 'IT',

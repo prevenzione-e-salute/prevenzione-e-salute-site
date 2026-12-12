@@ -15,7 +15,7 @@ const audience = [
   'Palestre, associazioni e aziende',
 ];
 const steps = [
-  site.onlineBookingPaused ? 'Per informazioni contatti lo studio.' : ({ 'wa+tel': 'Prenoti online, su WhatsApp o per telefono.', wa: 'Prenoti online o su WhatsApp.', tel: 'Prenoti online o per telefono.', none: 'Prenoti online scegliendo giorno e orario.' })[site.whatsapp && site.phone ? 'wa+tel' : site.whatsapp ? 'wa' : site.phone ? 'tel' : 'none'],
+  site.onlineBookingPaused ? 'Scriva allo studio per conoscere le disponibilità del venerdì.' : ({ 'wa+tel': 'Prenoti online, su WhatsApp o per telefono.', wa: 'Prenoti online o su WhatsApp.', tel: 'Prenoti online o per telefono.', none: 'Prenoti online scegliendo giorno e orario.' })[site.whatsapp && site.phone ? 'wa+tel' : site.whatsapp ? 'wa' : site.phone ? 'tel' : 'none'],
   "Si presenti con documento d'identità e tessera sanitaria.",
   'La visita dura circa 10 minuti.',
   "Il certificato viene rilasciato al termine della visita, se il medico conferma l'idoneità.",
@@ -23,7 +23,7 @@ const steps = [
 ---
 <Base
   title="Certificato medico sportivo a Milano – €50 | Prevenzione e Salute"
-  description={site.onlineBookingPaused ? 'Certificato medico sportivo non agonistico a €50 a Milano, presso GetFIT in Via Piacenza 4. Visita di circa 10 minuti.' : 'Certificato medico sportivo non agonistico a €50 a Milano, nello studio dentro GetFIT in Via Piacenza 4. Visita di circa 10 minuti, prenotazione online.'}
+  description={`Certificato medico sportivo non agonistico a €${site.certificatePrice} presso ${site.venue}, ${site.address}. Visite il venerdì su appuntamento.`}
   schema={clinicSchema(Astro.site)}>
   <Header />
   <main id="main" tabindex="-1">
@@ -35,7 +35,7 @@ const steps = [
 
     <div class="opening">
       <div class="container hero">
-        <p class="kicker hero__kicker">Studio medico · Certificati e visite</p>
+        <p class="kicker hero__kicker">{site.venue} · Visite il venerdì su appuntamento</p>
         <h1 class="hero__title">Certificato medico sportivo non agonistico a Milano</h1>
         <dl class="facts hero__facts">
           <div><dt>Prezzo</dt><dd class="facts__big">€{site.certificatePrice}</dd></div>
@@ -45,7 +45,7 @@ const steps = [
           <div><dt>Da portare</dt><dd>Documento d'identità e tessera sanitaria</dd></div>
         </dl>
         <div class="hero__cta">
-          <a class="btn btn-primary btn-lg btn-block" href={site.onlineBookingPaused ? bookHref : `${bookHref}?servizio=certificato`} data-primary-cta>{site.onlineBookingPaused ? 'Contatti' : 'Prenoti la visita'} <Icon name="arrow" size={20} /></a>
+          <a class="btn btn-primary btn-lg btn-block" href={site.onlineBookingPaused ? bookHref : `${bookHref}?servizio=certificato`} data-primary-cta>{site.onlineBookingPaused ? 'Contatti lo studio' : 'Prenoti la visita'} <Icon name="arrow" size={20} /></a>
           <p class="small muted">{site.onlineBookingPaused ? 'Le prenotazioni online sono temporaneamente sospese.' : 'Prenotazione online anche per il certificato ludico-motorio e le visite specialistiche.'}</p>
         </div>
       </div>

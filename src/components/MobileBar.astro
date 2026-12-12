@@ -5,7 +5,7 @@ const bookHref = site.onlineBookingPaused ? '/contatti/' : '/prenota/';
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
 const tel = site.phone ? `tel:${site.phone}` : '';
 // On the booking page the form is the action: no second "Prenota" competing with it.
-const onBooking = Astro.url.pathname.startsWith('/prenota');
+const onBooking = Astro.url.pathname.startsWith('/prenota') || Astro.url.pathname === bookHref;
 const items = [!onBooking && 'book', wa && 'wa', tel && 'tel'].filter(Boolean);
 // A lone Prenota carries a one-line recap of the certificate, so the bar says what is being booked
 const cert = booking.services.find((s) => s.id === 'certificato');

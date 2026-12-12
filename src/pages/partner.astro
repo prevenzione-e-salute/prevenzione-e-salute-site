@@ -3,7 +3,7 @@ import Page from '../layouts/Page.astro';
 import { site } from '../data/site.js';
 const mail = site.email ? `mailto:${site.email}?subject=Certificati%20per%20gruppi` : '/contatti/';
 ---
-<Page title="Certificati sportivi per palestre e aziende | Prevenzione e Salute" description="Visite per gruppi per il certificato medico sportivo non agonistico: palestre, associazioni sportive, scuole di danza e aziende a Milano. Date dedicate." kicker="Palestre, associazioni e aziende" heading="Certificati medici per i suoi iscritti o dipendenti" intro="Organizziamo visite per gruppi, nello studio di Via Piacenza 4 o in giornate dedicate concordate con la sua struttura.">
+<Page title="Certificati sportivi per palestre e aziende | Prevenzione e Salute" description={`Visite per iscritti e dipendenti presso ${site.venue}, ${site.address}. Come richiedere appuntamenti per un gruppo.`} kicker="Palestre, associazioni e aziende" heading="Certificati medici per i suoi iscritti o dipendenti" intro={`Il venerdì riceviamo su appuntamento presso ${site.venue}, ${site.address}. Per un gruppo può richiedere una fascia oraria dedicata.`}>
   <section class="sec" aria-labelledby="chi-h">
     <div class="container">
       <div class="sec-head"><h2 id="chi-h">A chi si rivolge</h2></div>
@@ -24,8 +24,8 @@ const mail = site.email ? `mailto:${site.email}?subject=Certificati%20per%20grup
       <div class="sec-body">
         <ol class="rows">
           <li>Ci contatti indicando il numero di persone e il periodo.</li>
-          <li>Concordiamo date e orari dedicati.</li>
-          <li>Gli iscritti prenotano l'orario con un link riservato.</li>
+          <li>Verifichiamo la disponibilità e le proponiamo una fascia oraria.</li>
+          <li>Ogni partecipante concorda il proprio appuntamento con lo studio.</li>
           <li>Il certificato viene rilasciato al termine della visita, se il medico conferma l'idoneità.</li>
         </ol>
         <dl class="facts mt-8">
@@ -39,7 +39,7 @@ const mail = site.email ? `mailto:${site.email}?subject=Certificati%20per%20grup
     <div class="container">
       <div class="sec-head"><h2 id="richiesta-h">Richiesta di informazioni</h2></div>
       <div class="sec-body">
-        <p>Ci indichi nome della struttura, referente, email, telefono e numero indicativo di persone.</p>
+        <p>Ci indichi il nome della struttura, un referente, il numero indicativo di partecipanti e il periodo preferito. Eviti di inviare elenchi di nominativi o dati sanitari.</p>
         <div class="actions"><a class="btn btn-primary btn-lg" href={mail} data-primary-cta>Richieda informazioni</a></div>
       </div>
     </div>

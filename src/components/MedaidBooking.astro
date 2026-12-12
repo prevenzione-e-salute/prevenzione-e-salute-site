@@ -1,9 +1,10 @@
 ---
 interface Props {
   url: string;
+  embed: boolean;
 }
 
-const { url } = Astro.props;
+const { url, embed } = Astro.props;
 const embedUrl = new URL(url);
 embedUrl.searchParams.set('embed', '1');
 ---
@@ -11,13 +12,13 @@ embedUrl.searchParams.set('embed', '1');
 <div data-medaid-booking>
   <p>Il calendario è fornito da Medaid. I dati che inserisce sono trattati dal medico titolare dello studio, con il supporto tecnico di Prevenzione e Salute S.r.l.s. e di Medaid. Prima di prenotare legga l'<a href="/privacy/#prenotazioni">informativa privacy</a>.</p>
   <a class="btn btn-primary" href={url} data-medaid-link>Apri il calendario</a>
-  <iframe
+  {embed && <iframe
     id="medaid-book-prevenzione-e-salute"
     title="Prenota online con Medaid – Prevenzione e Salute"
     loading="lazy"
     hidden
     data-src={embedUrl.href}
-  ></iframe>
+  ></iframe>}
 </div>
 
 <script>

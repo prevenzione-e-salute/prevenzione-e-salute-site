@@ -9,7 +9,7 @@ const contacts = contactChannels();
   <div class="container grid">
     <div>
       <p class="name">{site.name}</p>
-      <p>Studio medico {site.venue}<br />{site.address}</p>
+      <p>Studio medico presso {site.venue}<br />{site.address}</p>
     </div>
     <div>
       {contacts.map((c) => <p>{c.label}: <a href={c.href}>{c.value}</a></p>)}

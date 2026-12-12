@@ -5,23 +5,23 @@ import { medaidBookingEnabled } from '../data/medaid-booking.js';
 import BookingForm from '../components/BookingForm.astro';
 import MedaidBooking from '../components/MedaidBooking.astro';
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
-const paused = site.onlineBookingPaused || (medaidBookingEnabled && !site.medaidBooking.embedEnabled);
-const intro = paused ? 'Per informazioni contatti lo studio. Gli appuntamenti già confermati restano validi.' : medaidBookingEnabled
+const paused = site.onlineBookingPaused;
+const intro = paused ? 'Se ha già un appuntamento, segua le indicazioni ricevute nella conferma. Per informazioni contatti lo studio.' : medaidBookingEnabled
   ? 'Scelga la prestazione e l’orario nel calendario di Medaid.'
   : 'Scelga servizio, giorno e orario. Riceverà una conferma via email.';
 ---
-<Page title={paused ? 'Prenotazioni online sospese | Prevenzione e Salute – Milano' : 'Prenota la visita | Prevenzione e Salute – Milano'} description={paused ? 'Le prenotazioni online sono temporaneamente sospese. Per informazioni contatti lo studio.' : 'Prenoti online il certificato medico sportivo non agonistico o ludico-motorio (€50) o una visita medica specialistica presso GetFIT, Via Piacenza 4, Milano.'} kicker="Prenotazione online" heading={paused ? 'Le prenotazioni online sono temporaneamente sospese' : 'Prenoti la sua visita'} intro={intro}>
+<Page title={paused ? 'Prenotazioni online sospese | Prevenzione e Salute – Milano' : 'Prenota la visita | Prevenzione e Salute – Milano'} description={paused ? 'Le prenotazioni online sono temporaneamente sospese. Per informazioni contatti lo studio.' : `Prenoti la visita del venerdì presso ${site.venue}, ${site.address}.`} kicker="Prenotazione online" heading={paused ? 'Le prenotazioni online sono temporaneamente sospese' : 'Prenoti la sua visita'} intro={intro}>
   <div class="book container">
     <aside class="book__facts" aria-labelledby="prima-h">
       <h2 id="prima-h" class="visually-hidden">Prima di prenotare</h2>
       <dl class="facts">
         <div><dt>Visita</dt><dd>Circa 10 minuti</dd></div>
-        <div><dt>Dove</dt><dd>{site.address}<small>{site.venue}</small></dd></div>
+        <div><dt>{paused ? 'Nuova sede' : 'Dove'}</dt><dd>{site.address}<small>{site.venue}</small></dd></div>
         <div><dt>Da portare</dt><dd>Documento d'identità e tessera sanitaria</dd></div>
       </dl>
     </aside>
     <div class="book__form">
-      {paused ? <a class="btn btn-primary" href="/contatti/">Contatti</a> : medaidBookingEnabled ? <MedaidBooking url={site.medaidBooking.url} /> : <BookingForm />}
+      {paused ? <a class="btn btn-primary" href="/contatti/">Contatti</a> : medaidBookingEnabled ? <MedaidBooking url={site.medaidBooking.url} embed={site.medaidBooking.embedEnabled} /> : <BookingForm />}
     </div>
   </div>
 

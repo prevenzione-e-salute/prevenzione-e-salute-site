@@ -1,14 +1,15 @@
 ---
 import ComingSoon from '../../layouts/ComingSoon.astro';
+import { site } from '../../data/site.js';
 const t = {
   title: 'Sports medical certificate (non-competitive) in Milan | Prevenzione e Salute',
-  description: 'Non-competitive sports medical certificate for €50 at the medical studio inside GetFIT, Via Piacenza 4, Milan. Visit of about 10 minutes; the certificate is issued at the end of the visit if the doctor confirms fitness.',
+  description: `Non-competitive sports medical certificates at ${site.venue}, ${site.street}, Milan. Friday appointments only.`,
   h1: 'Non-competitive sports medical certificate in Milan',
-  lead: 'Visit at the medical studio inside GetFIT, Via Piacenza 4. About 10 minutes. The certificate is issued at the end of the visit if the doctor confirms fitness.',
+  lead: 'Friday appointments only. The visit takes about 10 minutes. The doctor issues the certificate at the end of the visit if you are fit to participate.',
   validity: 'valid 12 months',
-  book: 'Book online',
+  book: site.onlineBookingPaused ? 'Contact the practice' : 'Book online',
   call: 'Call',
-  soon: 'The full website and online booking are coming soon.',
+  soon: site.onlineBookingPaused ? 'Online booking is temporarily paused.' : 'The booking page is in Italian.',
   map: 'Open in Google Maps',
 };
 ---
