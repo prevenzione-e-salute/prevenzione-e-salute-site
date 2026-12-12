@@ -2,6 +2,10 @@
 const street = 'Viale Abruzzi 66';
 const address = `${street}, Milano`;
 const venue = 'La Studioteca';
+const fridayHours = [
+  { opens: '10:00', closes: '13:00' },
+  { opens: '14:00', closes: '18:30' },
+];
 
 export const site = {
   name: 'Prevenzione e Salute',
@@ -36,7 +40,7 @@ export const site = {
   shareCapital: '€ 1.000 i.v.',
   pec: 'prevenzioneesalutesrls@tutelapec.it',
   firstClinic: { date: '2027-01-08', it: 'venerdì 8 gennaio 2027', en: 'Friday, 8 January 2027' },
-  availability: 'Venerdì su appuntamento, 10:00–13:00 e 14:00–18:30.',
+  availability: `Venerdì su appuntamento, ${fridayHours.map(({ opens, closes }) => `${opens}–${closes}`).join(' e ')}.`,
   certificatePrice: 50,
   // Forward patients to the Medaid calendar only after verifying first-clinic availability.
   onlineBookingPaused: true,
@@ -115,6 +119,13 @@ export const clinicSchema = (siteUrl) => {
       addressCountry: 'IT',
     },
     hasMap: site.mapsUrl,
+    openingHoursSpecification: fridayHours.map(({ opens, closes }) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'https://schema.org/Friday',
+      opens,
+      closes,
+      validFrom: site.firstClinic.date,
+    })),
     priceRange: `€${site.certificatePrice}`,
     makesOffer: [
       { '@type': 'Offer', name: 'Certificato medico per attività sportiva non agonistica', price: site.certificatePrice, priceCurrency: 'EUR' },
