@@ -24,7 +24,7 @@ const steps = [
       <div class="intro">
         <a class="location" href="#dove"><Icon name="pin" size={18} /> {site.address}</a>
         <h1 id="main-title">Certificato medico sportivo <span>non agonistico</span></h1>
-        <p class="lead">Visite il venerdì su appuntamento presso {site.venue}.</p>
+        <p class="lead">La prima giornata di visite presso {site.venue} è <time datetime={site.firstClinic.date}>{site.firstClinic.it}</time>. Si riceve su appuntamento.</p>
         <dl class="summary">
           <div><dt>Prezzo</dt><dd>€{site.certificatePrice}</dd></div>
           <div><dt>Durata visita</dt><dd>Circa 10 min</dd></div>

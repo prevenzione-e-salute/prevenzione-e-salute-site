@@ -1,9 +1,23 @@
 ---
 import Page from '../layouts/Page.astro';
 import { site } from '../data/site.js';
-const mail = site.email ? `mailto:${site.email}?subject=Certificati%20per%20gruppi` : '/contatti/';
+const subject = encodeURIComponent('Palestre e aziende · Richiesta appuntamenti');
+const body = encodeURIComponent([
+  'Buongiorno, vorrei informazioni sulle visite per i nostri iscritti o dipendenti.',
+  '',
+  'Struttura:',
+  'Referente e recapito:',
+  'Numero indicativo di persone:',
+  'Periodo preferito:',
+  '',
+  'Grazie.',
+].join('\n'));
+const mail = site.email ? `mailto:${site.email}?subject=${subject}&body=${body}` : '/contatti/';
 ---
-<Page title="Certificati sportivi per palestre e aziende | Prevenzione e Salute" description={`Visite per iscritti e dipendenti presso ${site.venue}, ${site.address}. Come richiedere appuntamenti per un gruppo.`} kicker="Palestre, associazioni e aziende" heading="Certificati medici per i suoi iscritti o dipendenti" intro={`Il venerdì riceviamo su appuntamento presso ${site.venue}, ${site.address}. Per un gruppo può richiedere una fascia oraria dedicata.`}>
+<Page title="Certificati sportivi per palestre e aziende | Prevenzione e Salute" description={`Visite per iscritti e dipendenti presso ${site.venue}, ${site.address}. Come richiedere appuntamenti per un gruppo.`} kicker="Palestre, associazioni e aziende" heading="Certificati medici per i suoi iscritti o dipendenti" intro={`Da ${site.firstClinic.it} riceviamo su appuntamento presso ${site.venue}, ${site.address}. Se rappresenta una palestra o un’azienda, ci scriva per valutare la disponibilità per i suoi iscritti o dipendenti.`}>
+  <div slot="opening" class="actions">
+    <a class="btn btn-primary" href={mail} data-primary-cta>Contatti lo studio</a>
+  </div>
   <section class="sec" aria-labelledby="chi-h">
     <div class="container">
       <div class="sec-head"><h2 id="chi-h">A chi si rivolge</h2></div>
@@ -24,13 +38,10 @@ const mail = site.email ? `mailto:${site.email}?subject=Certificati%20per%20grup
       <div class="sec-body">
         <ol class="rows">
           <li>Ci contatti indicando il numero di persone e il periodo.</li>
-          <li>Verifichiamo la disponibilità e le proponiamo una fascia oraria.</li>
+          <li>Le confermiamo se possiamo riservare una fascia oraria.</li>
           <li>Ogni partecipante concorda il proprio appuntamento con lo studio.</li>
           <li>Il certificato viene rilasciato al termine della visita, se il medico conferma l'idoneità.</li>
         </ol>
-        <dl class="facts mt-8">
-          <div><dt>Condizioni</dt><dd>Su richiesta</dd></div>
-        </dl>
       </div>
     </div>
   </section>
@@ -40,7 +51,7 @@ const mail = site.email ? `mailto:${site.email}?subject=Certificati%20per%20grup
       <div class="sec-head"><h2 id="richiesta-h">Richiesta di informazioni</h2></div>
       <div class="sec-body">
         <p>Ci indichi il nome della struttura, un referente, il numero indicativo di partecipanti e il periodo preferito. Eviti di inviare elenchi di nominativi o dati sanitari.</p>
-        <div class="actions"><a class="btn btn-primary btn-lg" href={mail} data-primary-cta>Richieda informazioni</a></div>
+        <div class="actions"><a class="btn btn-primary btn-lg" href={mail}>Scriva allo studio</a></div>
       </div>
     </div>
   </section>

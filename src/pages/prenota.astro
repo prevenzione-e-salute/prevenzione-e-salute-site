@@ -8,7 +8,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
 const paused = site.onlineBookingPaused;
 const heading = paused ? 'Disponibilità per una visita' : 'Prenoti la sua visita';
 const intro = paused
-  ? 'Le prenotazioni online sono temporaneamente sospese. Può chiedere gli orari del venerdì via email.'
+  ? `Le visite iniziano ${site.firstClinic.it}. Può già scrivere allo studio per chiedere disponibilità.`
   : `Il venerdì su appuntamento presso ${site.venue}, ${site.address}.`;
 ---
 <Page title={`${heading} | Prevenzione e Salute – Milano`} description={intro} heading={heading} intro={intro}>

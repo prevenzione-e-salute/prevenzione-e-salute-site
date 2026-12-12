@@ -25,11 +25,11 @@ const body = encodeURIComponent('Buongiorno, vorrei conoscere le prossime dispon
   <div class="next">
     {paused ? (
       <>
-        <h2>Chieda gli orari disponibili</h2>
-        <p>Scriva allo studio indicando il venerdì che preferisce, senza inviare dati sanitari.</p>
+        <h2>Richieda un appuntamento via email</h2>
+        <p>Indichi un venerdì a partire dall’8 gennaio. Eviti di inviare dati sanitari.</p>
         <a class="btn btn-primary" data-primary-cta href={`mailto:${site.email}?subject=${subject}&body=${body}`}>Scriva allo studio <Icon name="arrow" /></a>
         <p class="small">{site.email}</p>
-        <p class="small">Si aprirà la sua app di posta. La scelta della visita resta su questa pagina. Attenda la conferma dello studio prima di presentarsi.</p>
+        <p class="small">Si aprirà la sua app di posta. Attenda la conferma dello studio prima di presentarsi.</p>
       </>
     ) : (
       <>

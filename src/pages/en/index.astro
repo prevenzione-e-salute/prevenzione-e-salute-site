@@ -9,7 +9,7 @@ const t = {
   validity: 'valid 12 months',
   book: site.onlineBookingPaused ? 'Contact the practice' : 'Book online',
   call: 'Call',
-  soon: site.onlineBookingPaused ? 'Online booking is temporarily paused.' : 'The booking page is in Italian.',
+  soon: site.onlineBookingPaused ? `First clinic: ${site.firstClinic.en}. Email the practice to ask about availability.` : 'The booking page is in Italian.',
   map: 'Open in Google Maps',
 };
 ---

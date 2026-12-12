@@ -35,10 +35,10 @@ export const site = {
   rea: 'MI-2814915',
   shareCapital: '€ 1.000 i.v.',
   pec: 'prevenzioneesalutesrls@tutelapec.it',
-  availability: 'Il venerdì, su appuntamento. Per conoscere gli orari disponibili, contatti lo studio.',
+  firstClinic: { date: '2027-01-08', it: 'venerdì 8 gennaio 2027', en: 'Friday, 8 January 2027' },
+  availability: 'Venerdì su appuntamento, 10:00–13:00 e 14:00–18:30.',
   certificatePrice: 50,
-  // Public website only. The Medaid account and existing appointments are unchanged.
-  // Verify the Friday agenda and confirmation address before reopening.
+  // Forward patients to the Medaid calendar only after verifying first-clinic availability.
   onlineBookingPaused: true,
   medaidBooking: {
     enabled: true,
