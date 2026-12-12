@@ -3,26 +3,26 @@ import Page from '../layouts/Page.astro';
 import { site } from '../data/site.js';
 import { medaidBookingEnabled } from '../data/medaid-booking.js';
 import BookingForm from '../components/BookingForm.astro';
-import MedaidBooking from '../components/MedaidBooking.astro';
+import VisitChoice from '../components/VisitChoice.astro';
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
 const paused = site.onlineBookingPaused;
-const intro = paused ? 'Se ha già un appuntamento, segua le indicazioni ricevute nella conferma. Per informazioni contatti lo studio.' : medaidBookingEnabled
-  ? 'Scelga la prestazione e l’orario nel calendario di Medaid.'
-  : 'Scelga servizio, giorno e orario. Riceverà una conferma via email.';
+const heading = paused ? 'Disponibilità per una visita' : 'Prenoti la sua visita';
+const intro = paused
+  ? 'Le prenotazioni online sono temporaneamente sospese. Può chiedere gli orari del venerdì via email.'
+  : `Il venerdì su appuntamento presso ${site.venue}, ${site.address}.`;
 ---
-<Page title={paused ? 'Prenotazioni online sospese | Prevenzione e Salute – Milano' : 'Prenota la visita | Prevenzione e Salute – Milano'} description={paused ? 'Le prenotazioni online sono temporaneamente sospese. Per informazioni contatti lo studio.' : `Prenoti la visita del venerdì presso ${site.venue}, ${site.address}.`} kicker="Prenotazione online" heading={paused ? 'Le prenotazioni online sono temporaneamente sospese' : 'Prenoti la sua visita'} intro={intro}>
+<Page title={`${heading} | Prevenzione e Salute – Milano`} description={intro} heading={heading} intro={intro}>
   <div class="book container">
-    <aside class="book__facts" aria-labelledby="prima-h">
-      <h2 id="prima-h" class="visually-hidden">Prima di prenotare</h2>
-      <dl class="facts">
-        <div><dt>Visita</dt><dd>Circa 10 minuti</dd></div>
-        <div><dt>{paused ? 'Nuova sede' : 'Dove'}</dt><dd>{site.address}<small>{site.venue}</small></dd></div>
-        <div><dt>Da portare</dt><dd>Documento d'identità e tessera sanitaria</dd></div>
-      </dl>
-    </aside>
     <div class="book__form">
-      {paused ? <a class="btn btn-primary" href="/contatti/">Contatti</a> : medaidBookingEnabled ? <MedaidBooking url={site.medaidBooking.url} embed={site.medaidBooking.embedEnabled} /> : <BookingForm />}
+      {paused || medaidBookingEnabled ? <VisitChoice /> : <BookingForm />}
     </div>
+    <aside class="book__facts" aria-labelledby="prima-h">
+      <h2 id="prima-h">Prima della visita</h2>
+      <p data-visit-summary aria-live="polite" hidden></p>
+      <p><strong>{site.venue}</strong><br />{site.address}<br /><a class="arrow-link" href={site.mapsUrl}>Indicazioni stradali</a></p>
+      <p>Porti un documento d’identità e la tessera sanitaria. Per i minori è necessaria la presenza di un genitore o tutore.</p>
+      <p class="small">Ha già un appuntamento? Segua le indicazioni ricevute nella conferma.</p>
+    </aside>
   </div>
 
   {(wa || site.phone) && (
@@ -53,11 +53,10 @@ const intro = paused ? 'Se ha già un appuntamento, segua le indicazioni ricevut
   .book { display: grid; gap: var(--space-8); padding-bottom: var(--space-12); }
   /* Grid items default to min-width:auto: the swipeable day strip would widen the page */
   .book > * { min-width: 0; }
-  /* Phones: a compact recap, so the form starts near the first screen */
-  @media (width <= 51.25em) {
-    .book { gap: var(--space-6); }
-    .book__facts .facts > div { --facts-label: 6.5rem; padding: var(--space-2) 0; font-size: var(--fs-sm); }
-  }
+  .book__facts { background: var(--wash); border-radius: var(--radius-l); padding: var(--space-6); font-size: var(--fs-sm); }
+  .book__facts h2 { font-size: var(--fs-md); }
+  .book__facts p:last-child { margin-bottom: 0; }
+  [data-visit-summary] { font-weight: var(--fw-semibold); color: var(--brand-dark); }
   @media (width > 51.25em) {
     .book { grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); align-items: start; column-gap: var(--space-12); padding-bottom: var(--space-16); }
     .book__facts { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-h) + var(--space-6)); }

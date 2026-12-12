@@ -60,14 +60,7 @@ const speculation = {
 
 
 <style is:global>
-  /* ==========================================================================
-     Design system "Civico caldo" (2026-11-16): precise civic layout; palette "Azzurro clinico" (2026-11-17).
-     Every page and component reads these tokens; conventions are summarised in DESIGN.md.
-     - Information first: the service name is the title, practical facts sit in a <dl> (.facts).
-     - Sections are separated by a dark 2px rule (.sec), not by cards or coloured bands.
-     - Azzurro = action only (one .btn-primary per view) and nothing else.
-     - No decorative icons, badges, gradients or scroll animation. Motion only confirms an interaction.
-     ========================================================================== */
+  /* Shared clinical palette and responsive type for the studio site. */
   :root {
     /* Colour: "Azzurro clinico", deep blue + azzurro on cool white */
     --brand: #1f6a9a;        /* links, labels, selected states: 5.6:1 on --bg */
@@ -79,9 +72,11 @@ const speculation = {
     --text: #1a2430;
     --muted: #566676;        /* 5.6:1 on --bg */
     --line: #dbe5ec;         /* hairlines between rows (decorative) */
-    --rule: var(--brand-dark); /* 2px section rule */
+    --rule: var(--line); /* 2px section rule */
     --line-control: #7f93a3; /* edges of inputs and selectable tiles: ≥3:1 on white and on --bg */
-    --bg: #f7fafc;
+    --bg: #ffffff;
+    --wash: #eff7fc;
+    --radius-photo: 28px;
     --card: #ffffff;         /* form surface only */
     --skeleton-hi: #eef4f8;
     --on-dark: #ffffff;
@@ -117,7 +112,7 @@ const speculation = {
     --dur: 200ms;
     --ease: cubic-bezier(.2, .8, .2, 1);
 
-    --header-h: 3.75rem;
+    --header-h: 4.5rem;
     --mbar-space: 0px;
     font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     /* Scale the fallback font to Inter's x-height (0.546) so text keeps its size when Inter swaps in */
@@ -142,7 +137,7 @@ const speculation = {
   a { color: var(--brand); text-underline-offset: 3px; }
   a:hover { color: var(--brand-dark); }
   img { max-width: 100%; display: block; }
-  .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+  .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 var(--gutter); }
   .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
   /* Headings */
@@ -156,10 +151,10 @@ const speculation = {
   .lead { font-size: var(--fs-lead); color: var(--muted); max-width: 40em; margin: 0; }
 
   /* Buttons: one primary (azzurro) per view, everything else outlined */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-m); font: inherit; font-size: var(--fs-body); font-weight: var(--fw-semibold); line-height: 1.2; text-decoration: none; cursor: pointer; border: 2px solid var(--brand); color: var(--brand-dark); background: transparent; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-5); border-radius: 2rem; font: inherit; font-size: var(--fs-body); font-weight: var(--fw-semibold); line-height: 1.2; text-decoration: none; cursor: pointer; border: 2px solid var(--brand); color: var(--brand-dark); background: transparent; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
   .btn:hover { background: var(--brand-soft); color: var(--brand-dark); }
   .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: var(--fw-bold); }
-  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-primary:hover { color: var(--on-accent); background: var(--accent-dark); border-color: var(--accent-dark); }
   .btn-lg { min-height: 54px; padding: 0 var(--space-6); font-size: var(--fs-md); }
   .btn-block { display: flex; width: 100%; justify-content: space-between; }
   /* Inline text link with an icon; wraps like text so the icon stays next to the last word */
@@ -169,6 +164,7 @@ const speculation = {
   /* ---- Page structure ---- */
   /* Page opening: kicker, title, intro */
   .opening { padding: var(--space-10) 0 var(--space-8); }
+  main > .opening { background: var(--wash); margin-bottom: var(--space-10); }
   .opening h1 { max-width: 22ch; }
   /* Section: dark rule on top, heading column + content column on desktop */
   .sec { padding: 0 0 var(--space-12); }

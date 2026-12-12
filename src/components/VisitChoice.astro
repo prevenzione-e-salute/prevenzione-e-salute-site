@@ -1,0 +1,88 @@
+---
+import { booking, serviceInfo, site } from '../data/site.js';
+import MedaidBooking from './MedaidBooking.astro';
+import Icon from './Icon.astro';
+
+const paused = site.onlineBookingPaused;
+const subject = encodeURIComponent('Disponibilità per una visita del venerdì');
+const body = encodeURIComponent('Buongiorno, vorrei conoscere le prossime disponibilità del venerdì presso La Studioteca. Grazie.');
+---
+<div class="visit-choice">
+  <fieldset>
+    <legend>Quale visita le serve?</legend>
+    {booking.services.map((service, index) => (
+      <label>
+        <input type="radio" name="prestazione" value={service.id} checked={index === 0} />
+        <span>
+          <strong>{service.short}</strong>
+          <small>{serviceInfo.find(item => item.id === service.id)?.summary}</small>
+        </span>
+        <strong class="price">{service.price}</strong>
+      </label>
+    ))}
+  </fieldset>
+  <a class="arrow-link" href="/servizi/#domande">Come scegliere il certificato</a>
+  <div class="next">
+    {paused ? (
+      <>
+        <h2>Chieda gli orari disponibili</h2>
+        <p>Scriva allo studio indicando il venerdì che preferisce, senza inviare dati sanitari.</p>
+        <a class="btn btn-primary" data-primary-cta href={`mailto:${site.email}?subject=${subject}&body=${body}`}>Scriva allo studio <Icon name="arrow" /></a>
+        <p class="small">{site.email}</p>
+        <p class="small">Si aprirà la sua app di posta. La scelta della visita resta su questa pagina. Attenda la conferma dello studio prima di presentarsi.</p>
+      </>
+    ) : (
+      <>
+        <h2>Scelga un venerdì su Medaid</h2>
+        <p>Nel calendario selezioni la stessa prestazione e verifichi la sede prima di confermare.</p>
+        <MedaidBooking url={site.medaidBooking.url} embed={site.medaidBooking.embedEnabled} />
+      </>
+    )}
+  </div>
+</div>
+
+<script>
+  const options = document.querySelectorAll<HTMLInputElement>('.visit-choice input[name="prestazione"]');
+  const summary = document.querySelector('[data-visit-summary]');
+  function selectFromLink() {
+    const requested = location.hash.slice(1) || new URLSearchParams(location.search).get('servizio');
+    const selected = Array.from(options).find(option => option.value === requested) ?? options[0];
+    if (selected) {
+      selected.checked = true;
+      updateSummary(selected);
+    }
+  }
+
+  function updateSummary(option: HTMLInputElement) {
+    if (!summary) return;
+    const label = option.closest('label');
+    const name = label?.querySelector('strong')?.textContent;
+    const price = label?.querySelector('.price')?.textContent;
+    summary.textContent = option.value === 'specialistica'
+      ? `${name} · ${price}`
+      : `${name} · ${price} · circa 10 minuti`;
+    summary.removeAttribute('hidden');
+  }
+
+  for (const option of options) {
+    option.addEventListener('change', () => updateSummary(option));
+  }
+  selectFromLink();
+  window.addEventListener('hashchange', selectFromLink);
+</script>
+
+<style>
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: var(--space-4); font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var(--brand-dark); }
+  label { display: grid; align-items: start; grid-template-columns: auto 1fr auto; gap: var(--space-3); padding: var(--space-5); margin-bottom: var(--space-3); border: 1px solid var(--line-control); border-radius: var(--radius-l); color: var(--brand-dark); cursor: pointer; }
+  label:has(:checked) { background: var(--wash); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  input { margin: 4px 0 0; width: 19px; height: 19px; accent-color: var(--brand); }
+  small { display: block; color: var(--muted); line-height: 1.45; margin-top: var(--space-1); }
+  .price { color: var(--brand); }
+  .next { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  .small { color: var(--muted); margin: var(--space-2) 0; }
+  @media (width < 34em) {
+    label { grid-template-columns: auto 1fr; padding: var(--space-4); }
+    .price { grid-column: 2; }
+  }
+</style>

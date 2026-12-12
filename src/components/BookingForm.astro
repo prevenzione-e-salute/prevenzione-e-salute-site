@@ -350,7 +350,7 @@ const fallback = channels ? ` In alternativa ci contatti ${channels}.` : '';
     }
 
     // Links like /prenota/?servizio=certificato preselect that service; the patient can still switch
-    const wanted = new URLSearchParams(location.search).get('servizio');
+    const wanted = location.hash.slice(1) || new URLSearchParams(location.search).get('servizio');
     const pre = wanted && form.querySelector<HTMLInputElement>(`input[name=service][value="${CSS.escape(wanted)}"]`);
     if (pre) pre.checked = true;
 

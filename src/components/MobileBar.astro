@@ -1,11 +1,11 @@
 ---
 import { site, booking } from '../data/site.js';
-const bookHref = site.onlineBookingPaused ? '/contatti/' : '/prenota/';
+const bookHref = '/prenota/';
 // WhatsApp / Chiama appear only once the real number is in site.js
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
 const tel = site.phone ? `tel:${site.phone}` : '';
 // On the booking page the form is the action: no second "Prenota" competing with it.
-const onBooking = Astro.url.pathname.startsWith('/prenota') || Astro.url.pathname === bookHref;
+const onBooking = Astro.url.pathname.startsWith('/prenota');
 const items = [!onBooking && 'book', wa && 'wa', tel && 'tel'].filter(Boolean);
 // A lone Prenota carries a one-line recap of the certificate, so the bar says what is being booked
 const cert = booking.services.find((s) => s.id === 'certificato');
@@ -14,7 +14,7 @@ const recap = !site.onlineBookingPaused && items.length === 1 && items[0] === 'b
 {items.length > 0 ? (
   <nav class:list={['mbar', { 'mbar--recap': recap }]} aria-label="Azioni rapide" data-mbar>
     {recap && <p class="mbar__recap"><strong>{cert.price} · circa {cert.minutes} min</strong><span>Certificati sportivi</span></p>}
-    {!onBooking && <a href={recap ? `${bookHref}?servizio=${cert.id}` : bookHref} class="btn btn-primary">{site.onlineBookingPaused ? 'Contatti' : 'Prenota'}</a>}
+    {!onBooking && <a href={recap ? `${bookHref}?servizio=${cert.id}` : bookHref} class="btn btn-primary">{site.onlineBookingPaused ? 'Richieda disponibilità' : 'Prenota'}</a>}
     {wa && <a href={wa} class="btn">WhatsApp</a>}
     {tel && <a href={tel} class="btn">Chiama</a>}
   </nav>

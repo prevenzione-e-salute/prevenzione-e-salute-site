@@ -20,7 +20,7 @@ const current = (href) => (path === href ? 'page' : undefined);
     </nav>
     <div class="tools">
       <!-- On Prenota the form is the action: no second Prenota competing with it -->
-      {!onBooking && !site.onlineBookingPaused && <a class="btn btn-primary book" href={bookHref}>Prenota</a>}
+      {!onBooking && <a class="btn btn-primary book" href={bookHref}>{site.onlineBookingPaused ? 'Disponibilità' : 'Prenota'}</a>}
       <!-- Mobile menu: native popover. The browser handles open/close, aria-expanded, Esc and tap-outside; no JavaScript -->
       <button type="button" class="menu__toggle" popovertarget="site-menu">
         <span>Menu</span>
@@ -32,7 +32,7 @@ const current = (href) => (path === href ? 'page' : undefined);
   <nav id="site-menu" class="menu__panel" popover aria-label="Menu">
     <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
     {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
-    {!site.onlineBookingPaused && <a href={bookHref} aria-current={current(bookHref)}>Prenota online</a>}
+    <a href={bookHref} aria-current={current(bookHref)}>{site.onlineBookingPaused ? 'Disponibilità' : 'Prenota online'}</a>
     {site.showEnglish && <a href="/en/" lang="en">English</a>}
   </nav>
 </header>
