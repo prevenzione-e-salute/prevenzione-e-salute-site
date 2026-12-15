@@ -10,6 +10,26 @@ Borrow the proportions of a Milanese door plaque for the €50 summary. Carry th
 
 The prototype moves the email action to 645 px on a 390 × 844 phone, including the demo notice. The first screen shows location, hours and price. Keep the printed price list and draft preview. Omit calendar slots, personal-data fields and animated ECG decoration. In production, reuse the existing email drafts and keep the service data in one place. The complete website still needs navigation to Partner and Contatti, full legal information and working external links.
 
+## Where Opus and Gemini 4 Neon agree
+
+Both reviewed `084148f`. Opus designed the initial interactive study. Gemini 4 Neon completed a separate read-only review on Cristian’s MacBook Air. Both arrived at the same reference point, a Milanese studio door plate and a printed tariff sheet. Both would retire the generic runner, pill buttons and three equal cards, put Friday hours and the price in the opening, and let the patient see the email draft. Gemini also identified the abrupt shift from rounded cards to the ruled grid lower on Home. Use the same ruled rows throughout the journey.
+
+## Where the proposals differ
+
+| Decision | Opus · Targa | Gemini · Targa e Scheda | Recommendation |
+| --- | --- | --- | --- |
+| Opening | A brass plate beside a large headline | A compact, ruled fact sheet above the action | Keep a flat, lightly tinted plate. On phones put price, duration, validity and the in-studio ECG together before the button. Tie the ECG explicitly to the non-competitive visit. |
+| Colour and identity | Navy, brass, animated ECG line | Slate, terracotta action, PS monogram | Keep navy and brass for continuity with the study. Use a simple wordmark, omit the animation and defer a new logo. Reserve the strongest colour for the action. |
+| Type | System serif and sans | Newsreader or Source Serif 4 with IBM Plex Sans | Start with the study’s serif and existing self-hosted Inter for controls. Align prices and hours with tabular figures. Check line breaks on actual phones before adding fonts. |
+| Email | Four steps including example Fridays, time band and contact fields | Two steps with compact service rows, draft and copy fallback | Adopt the two-step flow. Keep the selected visit and price immediately above “Apra la bozza email”. Expand the full draft on demand. Leave dates and personal details to the mail app. |
+
+### Changes from the interactive study for implementation
+
+- On mobile let the header scroll away. Keep one bottom action only while the main action is out of view. Place a short “Promemoria visita” below the email action on phones and beside it on desktop, with venue, hours, documents and changes to an appointment.
+- Show a selectable address and “Copia indirizzo email” with confirmation and a manual fallback. The prototype only displays the address. Make it clear that the studio must reply to confirm the appointment.
+- Gemini flagged a date mismatch risk, verified at `src/components/VisitChoice.astro:46`. The current paragraph hardcodes “dall’8 gennaio” while the draft reads `site.firstClinic.it`. Use the shared value and test a different start date in a preview. Remove the introductory date wording after launch.
+- Test Gemini’s concern that a formal price sheet could feel austere. Ask a first-time visitor to identify the €50 visit, Friday hours and next action on a phone. Keep those facts prominent. If Medaid returns, review a clearly labelled handoff first and evaluate the embedded calendar separately.
+
 ## What the current site makes hard
 
 Review of the local production build at `084148f` in Chromium, at 320, 390, 820 and 1440 CSS pixels. Measurements below are the vertical position of the top edge of each element from the start of the page, at default text size. These describe the layout. No patient analytics or user testing were available.
