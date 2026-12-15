@@ -7,7 +7,11 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
 <!-- The EN placeholder stays out of search results until the English pages exist -->
 <Base title={t.title} description={t.description} lang={lang} noindex={!site.showEnglish}>
   <main id="main" tabindex="-1" class="wrap">
-    <nav class="lang"><a href="/" aria-current={lang === 'it'}>IT</a> · <a href="/en/" aria-current={lang === 'en'}>EN</a></nav>
+    <nav class="lang" aria-label={lang === 'en' ? 'Language' : 'Lingua'}>
+      <a href="/" lang="it" aria-label="Italiano" aria-current={lang === 'it' ? 'page' : undefined}>IT</a>
+      <span aria-hidden="true">·</span>
+      <a href="/en/" lang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+    </nav>
     <p class="logo"><img src="/favicon.svg" alt="" width="40" height="40" /> {site.name}</p>
     <h1>{t.h1}</h1>
     <p class="lead">{t.lead}</p>
@@ -29,8 +33,9 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
 
 <style>
   .wrap { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
-  .lang { text-align: right; font-size: 0.875rem; }
-  .lang a[aria-current='true'] { font-weight: 700; text-decoration: none; }
+  .lang { display: flex; align-items: center; justify-content: flex-end; font-size: var(--fs-sm); }
+  .lang a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+  .lang a[aria-current="page"] { font-weight: var(--fw-bold); text-decoration: none; }
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--brand-dark); margin-top: 24px; }
   h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; color: var(--brand-dark); margin: 24px 0 12px; }
   .lead { font-size: 1.125rem; color: var(--muted); }
