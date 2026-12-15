@@ -1,39 +1,20 @@
-# Prevenzione e Salute · Choose a visit once
+# Prevenzione e Salute · Sports certificates in Milan
 
-Cristian has confirmed the original Azzurro clinico palette. The proposal changes the structure, hierarchy and route to an appointment. Production stays untouched pending approval.
+[Open the new concept](concept.html). The illustration lives alongside the HTML in `nuoto.webp`. This is a local design study. The website and its booking system are unchanged.
 
-[Open the interactive prototype](concept.html). Select a visit, prepare the draft and use “Cambi visita” to change the selection. This single-page study needs JavaScript. It uses example content and does not open a mail app or send anything. Separate secondary pages and live navigation remain outside the prototype.
+## Direction
 
-At 390 × 844 in local Chromium the first service control is at 369 px and the draft action starts at 663 px. All three choices and the schedule fit in the opening. The previous website required a separate Prenota page for the email action. This is a layout measurement, not a measured improvement in bookings.
+Give the studio the visual character of an Italian sports poster. The swimmer’s outstretched arm leads the eye toward the visit information. A wave cut into the cross echoes the water in the illustration. The mark and AI-generated artwork are proposals for review. The type uses a system serif with a short italic phrase, and sans serif for every control. The interface keeps the existing Azzurro clinico colours.
 
-## The opening is the service selector
+The opening answers the most common request directly. It shows the €50 non-competitive visit, in-studio resting ECG and Friday schedule. The first action prepares that request. “Visite e prezzi” takes readers who need more context to a comparison. The scope of each certificate stays visible next to its price, with details and a specific request action available on expansion. A specialist inquiry has its own draft.
 
-A patient arriving from a gym can compare two €50 certificates, see when the studio is open and start the right request in the same place. Someone following a direct service link goes straight to the matching request.
+The original three-row form and brass plaque studies are retired. The earlier reviews agreed on keeping timing and price visible and showing the patient the email draft. The new design separates those tasks so that a first-time visitor can read the offer before interacting with a form.
 
-| Today | Proposed |
-| --- | --- |
-| The first screen promotes one certificate alongside a runner. | The three visits share one aligned list. Show the difference between the two certificates where the choice is made. |
-| A second section lists the services again in cards. | Each row shows name, scope and price. Keep the detailed explanation with the selected service. |
-| Friday hours are near the bottom under “Dove”. | Give the weekly schedule and La Studioteca address a permanent place next to the choice. Keep the first clinic date separate so it can retire. |
-| Prenota repeats three long descriptions before the mail action. | Carry the selection forward, show the selected service, price and draft, and offer “Cambia visita”. Never ask for the same decision twice. |
-| The same pale banner introduces unrelated pages. | Open each page with its actual task. A comparison belongs on Servizi, directions on Contatti and a group inquiry on Partner. |
+## Prototype boundaries
 
-### How the layout should work
+The dialog demonstrates preselection, switching visits, copying a draft and copying the address. It uses JavaScript and sends nothing. The full site should keep the existing `/prenota/` destination and a neutral no-script email fallback. Use `src/data/site.js` for hours and the launch date, including the text in VisitChoice and Contatti. The prototype uses static copy. The full navigation, legal footer, Partner and secondary pages remain production work.
 
-**Desktop.** Use a shared baseline for names and right-aligned prices, with figures aligned vertically. Give the operating hours their own column. Make the typography and space between groups establish the hierarchy. Reserve filled blue for the action. Remove the stock runner, price plaque, decorative ECG line, capsule buttons and separate promotional bands. An approved photograph of the actual entrance would be useful beside directions.
-
-**Phone.** Keep the same reading order. Make the whole service row selectable and keep its price in sight. The active row must be recognisable without colour. The header scrolls away. Do not stack sticky bars. Let text grow naturally on narrow screens.
-
-**Colour.** Inherit the existing tokens from `src/layouts/Base.astro`. White canvas, navy `#12385a`, brand blue `#1f6a9a`, primary action `#1f78b4`, soft blue `#e3f0f8` and wash `#eff7fc`. No new theme, logo or font dependency is required.
-
-## What survives the two reviews
-
-Opus and Gemini 4 Neon independently identified the anonymous runner, repeated card grids and scattered practical facts at `084148f`. Both favoured a printed price list and visible email draft. The earlier palette and door-plaque treatments are retired.
-
-- **Opus** proposed a four-step form with preferred dates and personal fields. Keep its useful live draft preview. Leave personal details in the patient’s mail app and never present sample Fridays as available.
-- **Gemini 4 Neon** proposed two steps, compact rows and a copy fallback. Use this sequence. Show the selected service and price beside the email action, with a selectable address if clipboard access fails.
-- **Production routing** keeps `/prenota/` and existing service fragments. A preview can change the view in place. In Astro use the same request component for a selected service and direct links. Preserve the neutral draft when scripts are unavailable. Keep calendar activation separate.
-- **Content** stays in `src/data/site.js`. Replace the hardcoded January wording in `VisitChoice.astro` and `contatti.astro` with the shared date during implementation. Test both against a changed date. Scope the in-studio resting ECG to the non-competitive visit.
+Checked in local Chromium at eight widths from 320 to 1440 px, including doubled root text. At 390 × 844 the main action, address and Friday hours fit on the first screen. Tested the three service paths, dialog dismissal, changed selection, fragment priority and simulated clipboard handling at four widths. No real email, device or patient testing.
 
 ## What the current site makes hard
 
