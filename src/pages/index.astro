@@ -1,121 +1,114 @@
 ---
-import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import MobileBar from '../components/MobileBar.astro';
+import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
-import { booking, site, serviceInfo, clinicSchema } from '../data/site.js';
-
-const action = site.onlineBookingPaused ? 'Richieda disponibilità' : 'Prenoti una visita';
-const steps = [
-  site.onlineBookingPaused ? 'Scriva allo studio per conoscere le disponibilità del venerdì.' : ({ 'wa+tel': 'Prenoti online, su WhatsApp o per telefono.', wa: 'Prenoti online o su WhatsApp.', tel: 'Prenoti online o per telefono.', none: 'Prenoti online scegliendo giorno e orario.' })[site.whatsapp && site.phone ? 'wa+tel' : site.whatsapp ? 'wa' : site.phone ? 'tel' : 'none'],
-  "Si presenti con documento d'identità e tessera sanitaria.",
-  'La visita dura circa 10 minuti.',
-  "Il certificato viene rilasciato al termine della visita, se il medico conferma l'idoneità.",
-];
+import SportPrint from '../components/SportPrint.astro';
+import PriceList from '../components/PriceList.astro';
+import FaqItem from '../components/FaqItem.astro';
+import { site, clinicSchema } from '../data/site.js';
 ---
-<Base
-  title="Certificato medico sportivo a Milano – €50 | Prevenzione e Salute"
+<Page
+  title={`Certificato medico sportivo a Milano – €${site.certificatePrice} | Prevenzione e Salute`}
   description={`Certificato medico sportivo non agonistico a €${site.certificatePrice} presso ${site.venue}, ${site.address}. Visite il venerdì su appuntamento.`}
   schema={clinicSchema(Astro.site)}>
-  <Header />
-  <main id="main" tabindex="-1">
-    <section class="hero container" aria-labelledby="main-title">
-      <div class="intro">
-        <a class="location" href="#dove"><Icon name="pin" size={18} /> {site.address}</a>
-        <h1 id="main-title">Certificato medico sportivo <span>non agonistico</span></h1>
-        <p class="lead">La prima giornata di visite presso {site.venue} è <time datetime={site.firstClinic.date}>{site.firstClinic.it}</time>. Si riceve su appuntamento.</p>
-        <dl class="summary">
-          <div><dt>Prezzo</dt><dd>€{site.certificatePrice}</dd></div>
-          <div><dt>Durata visita</dt><dd>Circa 10 min</dd></div>
-          <div><dt>Validità</dt><dd>12 mesi</dd></div>
-        </dl>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/prenota/#certificato" data-primary-cta>{action} <Icon name="arrow" /></a>
-          <a class="arrow-link" href="#servizi">Tutti i servizi</a>
-        </div>
+  <section class="hero" slot="hero">
+    <div class="container">
+      <h1>Certificati medici<br /><em>per lo sport.</em></h1>
+      <p>A Milano, il venerdì su appuntamento.<br />Visita non agonistica con ECG a riposo in studio, <strong>{site.certificatePrice}&nbsp;€.</strong></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/prenota/#certificato" data-primary-cta>
+          {site.onlineBookingPaused ? 'Richieda una visita' : 'Prenoti una visita'} <Icon name="arrow" />
+        </a>
+        <a href="#servizi">Visite e prezzi</a>
       </div>
-      <img class="runner" src="/corsa-milano-1100.webp" srcset="/corsa-milano-600.webp 600w, /corsa-milano-800.webp 800w, /corsa-milano-1100.webp 1100w"
-        sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1220px) 44vw, 540px" width="1100" height="1100" fetchpriority="high" alt="" />
-    </section>
+    </div>
+    <SportPrint sport="nuoto" lead />
+  </section>
 
-    <section class="services" id="servizi" aria-labelledby="servizi-h">
-      <div class="container">
-        <h2 id="servizi-h">Servizi e prezzi</h2>
-        <div class="choices">
-          {serviceInfo.map((service) => (
-            <article>
-              <h3>{booking.services.find(item => item.id === service.id)?.short ?? service.title}</h3>
-              <p>{service.summary}</p>
-              <a href={`/prenota/#${service.id}`} aria-label={`${action} — ${service.title}, ${service.price}`}>
-                <strong>{service.price}</strong><Icon name="arrow" />
-              </a>
-            </article>
-          ))}
-        </div>
-        <p class="small">Lo studio non rilascia certificati agonistici. <a href="/servizi/#domande">Quale certificato serve?</a></p>
+  <div class="band" id="dove">
+    <dl class="container info">
+      <div>
+        <dt><Icon name="pin" size={24} /><a href={site.mapsUrl}>{site.street}</a></dt>
+        <dd>{site.venue}, Milano</dd>
       </div>
-    </section>
-
-    <section class="sec" id="come-funziona" aria-labelledby="come-h">
-      <div class="container">
-        <div class="sec-head"><h2 id="come-h">Come funziona</h2></div>
-        <div class="sec-body">
-          <ol class="rows">{steps.map((s) => <li>{s}</li>)}</ol>
-        </div>
+      <div>
+        <dt><Icon name="clock" size={24} />Il venerdì</dt>
+        <dd>{site.fridayHours.map(({ opens, closes }) => <span>{opens}–{closes}</span>)}</dd>
       </div>
-    </section>
-
-    <section class="sec" id="dove" aria-labelledby="dove-h">
-      <div class="container">
-        <div class="sec-head"><h2 id="dove-h">Dove</h2></div>
-        <div class="sec-body">
-          <dl class="facts">
-            <div><dt>Indirizzo</dt><dd>{site.address}</dd></div>
-            <div><dt>Studio</dt><dd>{site.venue}</dd></div>
-            <div><dt>Disponibilità</dt><dd>{site.availability}</dd></div>
-          </dl>
-          <a class="arrow-link" href={site.mapsUrl}><Icon name="pin" size={18} /> Indicazioni stradali su Google Maps</a>
-        </div>
+      <div>
+        <dt><Icon name="calendar" size={24} />Prima giornata</dt>
+        <dd><time datetime={site.firstClinic.date}>{site.firstClinic.it}</time></dd>
       </div>
-    </section>
-  </main>
-  <Footer />
-  <MobileBar />
-</Base>
-
+    </dl>
+  </div>
+  <PriceList />
+  <section class="container before" id="come-funziona" aria-labelledby="before-h">
+    <div>
+      <h2 id="before-h">Prima della visita</h2>
+      <SportPrint sport="minibasket" />
+    </div>
+    <div>
+      <FaqItem q="Chi deve accompagnare un minore?" a="È necessaria la presenza di un genitore o di un tutore. Verifichi con la società sportiva quale certificato è richiesto." />
+      <FaqItem q="Quali documenti devo portare?" a="Porti un documento d’identità e la tessera sanitaria." />
+      <FaqItem q="Come viene confermato l’appuntamento?" a={site.onlineBookingPaused
+        ? 'Lo studio le risponde via email confermando giorno e ora. Attenda la conferma prima di presentarsi.'
+        : 'Scelga la visita e l’orario online. Riceverà una conferma via email.'} />
+      <FaqItem q="Come posso spostare la visita?" a={site.onlineBookingPaused
+        ? 'Risponda all’email di conferma, possibilmente almeno 24 ore prima.'
+        : 'Segua le indicazioni nell’email di conferma, possibilmente almeno 24 ore prima.'} />
+    </div>
+  </section>
+</Page>
 <style>
-  .hero { display: grid; align-items: center; gap: var(--space-8); padding-block: var(--space-8); }
-  .location { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--brand); text-decoration: none; font-size: var(--fs-sm); font-weight: var(--fw-semibold); min-height: 44px; }
-  .location:hover { text-decoration: underline; }
-  h1 { font-size: clamp(2.15rem, 5vw, 4rem); line-height: 1.055; letter-spacing: -.052em; margin: var(--space-3) 0 var(--space-5); text-wrap: initial; }
-  h1 span { display: block; color: var(--brand); }
-  .lead { max-width: 36ch; }
-  .runner { width: 100%; height: auto; aspect-ratio: 1.75; object-fit: cover; object-position: center 24%; border-radius: var(--radius-photo); }
-  .summary, .hero-actions { display: flex; flex-wrap: wrap; align-items: center; }
-  .summary { gap: var(--space-3) 0; margin: var(--space-6) 0; }
-  .summary div + div { border-left: 1px solid var(--line-control); padding-left: clamp(9px, 2vw, 30px); margin-left: clamp(9px, 2vw, 30px); }
-  dt { color: var(--muted); font-size: var(--fs-xs); }
-  dd { margin: 0; font-size: clamp(1rem, 1.65vw, 1.375rem); font-weight: var(--fw-semibold); color: var(--brand-dark); }
-  .hero-actions { gap: var(--space-2) var(--space-6); }
-  .hero-actions .btn { min-height: 54px; gap: var(--space-4); }
-  .services { background: var(--wash); padding-block: var(--space-10); margin-bottom: var(--space-12); }
-  .services h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -.04em; margin-bottom: var(--space-6); }
-  .choices { display: grid; gap: var(--space-4); }
-  article { position: relative; display: flex; flex-direction: column; padding: var(--space-6); border-radius: var(--radius-l); background: var(--card); border: 1px solid var(--line); }
-  article:hover, article:focus-within { border-color: var(--brand); }
-  article p { color: var(--muted); margin: 0 0 var(--space-4); font-size: var(--fs-sm); }
-  article a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-top: auto; text-decoration: none; }
-  article a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-l); }
-  .services .small { margin: var(--space-5) 0 0; }
-  @media (width > 51.25em) {
-    .hero { grid-template-columns: 1.06fr 1fr; gap: 5%; padding-block: var(--space-12) var(--space-16); }
-    .runner { aspect-ratio: 1.04; }
-    .choices { grid-template-columns: repeat(3, 1fr); }
-    .services { padding-block: var(--space-12); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; }
+  .hero .container { padding-top: var(--space-8); }
+  h1 { font-size: clamp(2.5rem, 12.4vw, 4.6rem); line-height: .98; text-wrap: initial; }
+  .hero p { margin: var(--space-4) 0 var(--space-5); max-width: 37ch; }
+  .hero strong, dt { color: var(--brand-dark); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); }
+  .hero-actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-sm); font-weight: var(--fw-semibold); text-decoration: none; }
+  .hero-actions .btn { padding: var(--space-3); gap: var(--space-2); }
+  .hero-actions a:not(.btn):hover { text-decoration: underline; }
+  .hero :global(img) { margin-top: var(--space-2); }
+  .band { background: var(--wash); }
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-2); padding-block: var(--space-5); font-size: var(--fs-sm); }
+  .info > div { position: relative; }
+  dt { font-weight: var(--fw-semibold); }
+  dt a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; margin-block: calc(-1 * var(--space-2)); }
+  dt :global(.icon) { display: none; color: var(--brand); position: absolute; left: 0; top: 0; }
+  dd { margin: var(--space-1) 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+  dd span { display: block; }
+  .info > div:last-child { grid-column: 1/-1; border-top: 1px solid var(--line); padding-top: var(--space-3); }
+  .before { display: grid; border-top: 1px solid var(--line); padding-block: var(--section); }
+  .before > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .before :global(img) { width: 40%; max-width: 370px; }
+  h2 { font-size: var(--fs-display); }
+  @media (width < 23em) {
+    .hero-actions { column-gap: var(--space-2); }
+    .hero-actions a { font-size: var(--fs-xs); }
   }
-  @media (width < 25em) {
-    .hero-actions { gap: var(--space-3); }
-    .hero-actions .btn { padding-inline: var(--space-4); gap: var(--space-2); font-size: var(--fs-sm); }
+  @media (width >= 24em) and (width <= 42em) {
+    .info > div:last-child { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--space-2); }
+  }
+  @media (width > 42em) {
+    .hero .container { padding-block: clamp(var(--space-12), 7vw, 7rem); }
+    h1 { font-size: clamp(2.6rem, 6.6vw, 6.8rem); }
+    .hero p { font-size: clamp(var(--fs-base), 1.4vw, 1.25rem); width: 46%; margin-block: var(--space-6) var(--space-8); }
+    .hero-actions { max-width: 50%; }
+    .hero :global(img) { position: absolute; width: min(61%, 1000px); right: -7%; top: 50%; transform: translateY(-49%); margin: 0; z-index: -1; mask-image: linear-gradient(to right, transparent, var(--brand-dark) 13%); }
+    .info { display: flex; justify-content: space-between; padding-block: var(--space-8); }
+    .info > div:last-child { border: 0; padding: 0; }
+    dd span { display: inline-block; }
+    dd span + span::before { content: ' · '; white-space: pre; }
+  }
+  @media (width > 55em) {
+    .hero :global(img) { right: max(-4%, calc(50% - 900px)); }
+    .hero-actions { gap: var(--space-6); }
+    .hero-actions a, dt { font-size: var(--fs-base); }
+    .hero-actions .btn { gap: var(--space-5); padding: var(--space-4) var(--space-5); }
+    .info > div, .info > div:last-child { padding-left: var(--space-10); }
+    dt :global(.icon) { display: block; }
+    .before { grid-template-columns: 4fr 6fr; gap: 8%; }
+    .before > div:first-child { display: block; }
+    .before :global(img) { width: 85%; margin-top: var(--space-8); }
   }
 </style>

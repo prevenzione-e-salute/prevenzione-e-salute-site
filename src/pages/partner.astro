@@ -1,5 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
+import PrintSection from '../components/PrintSection.astro';
+import Icon from '../components/Icon.astro';
 import { site, serviceInfo } from '../data/site.js';
 const certificates = serviceInfo.filter(item => item.validity);
 const subject = encodeURIComponent('Palestre e aziende · Richiesta appuntamenti');
@@ -12,13 +14,31 @@ const body = encodeURIComponent([
   'Periodo preferito:',
   '',
   'Grazie.',
-].join('\n'));
+].join('\r\n'));
 const mail = site.email ? `mailto:${site.email}?subject=${subject}&body=${body}` : '/contatti/';
 ---
-<Page title="Certificati sportivi per palestre e aziende | Prevenzione e Salute" description={`Visite per iscritti e dipendenti presso ${site.venue}, ${site.address}. Come richiedere appuntamenti per un gruppo.`} kicker="Palestre, associazioni e aziende" heading="Certificati medici per i suoi iscritti o dipendenti" intro={`Da ${site.firstClinic.it} riceviamo su appuntamento presso ${site.venue}, ${site.address}. Se rappresenta una palestra o un’azienda, ci scriva per valutare la disponibilità per i suoi iscritti o dipendenti.`}>
-  <div slot="opening" class="actions">
-    <a class="btn btn-primary" href={mail} data-primary-cta>Contatti lo studio</a>
-  </div>
+<Page title="Certificati sportivi per palestre e aziende | Prevenzione e Salute" description={`Visite per iscritti e dipendenti presso ${site.venue}, ${site.address}. Come richiedere appuntamenti per un gruppo.`}>
+  <PrintSection slot="hero" sport="palestra" lead>
+    <h1>Per palestre<br /><em>e aziende.</em></h1>
+    <p>Se organizza le visite per i suoi iscritti o dipendenti, può chiedere allo studio la disponibilità per un gruppo.</p>
+    <a class="btn btn-primary" href="#gruppo">Contatti lo studio <Icon name="arrow" /></a>
+  </PrintSection>
+
+  <section class="group" id="gruppo" aria-labelledby="gruppo-h">
+    <div class="container">
+      <h2 id="gruppo-h"><a href={mail}>{site.email || 'Contatti lo studio'}</a></h2>
+      <p>Indichi la struttura, un referente, il numero di persone e il periodo preferito. Eviti di inviare elenchi di nominativi o dati sanitari.</p>
+      <p>{site.venue}, {site.address} · {site.availability}</p>
+      <p>Prima giornata di visite: <time datetime={site.firstClinic.date}>{site.firstClinic.it}</time>.</p>
+    </div>
+  </section>
+  <PrintSection sport="pallavolo">
+    <h2>Le visite per <em>la squadra</em></h2>
+    <p>Verifichi con la società sportiva quale certificato serve per gli allenamenti. Lo studio non rilascia certificati agonistici.</p>
+    <p>Lo studio le comunica se è possibile riservare una fascia oraria. Ogni partecipante concorda il proprio appuntamento.</p>
+    <a class="arrow-link" href="/servizi/">Visite e prezzi <Icon name="arrow" /></a>
+  </PrintSection>
+
   <section class="sec" aria-labelledby="cert-h">
     <div class="container">
       <div class="sec-head"><h2 id="cert-h">Certificati e prezzi</h2></div>
@@ -29,46 +49,15 @@ const mail = site.email ? `mailto:${site.email}?subject=${subject}&body=${body}`
           <li>Lo studio non rilascia il certificato agonistico.</li>
           <li>{site.availability}</li>
         </ul>
-        <a class="arrow-link" href="/servizi/">Servizi e prezzi</a>
+        <div class="actions"><a class="btn btn-primary" href={mail}>Scriva allo studio <Icon name="arrow" /></a></div>
       </div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="chi-h">
-    <div class="container">
-      <div class="sec-head"><h2 id="chi-h">A chi si rivolge</h2></div>
-      <div class="sec-body">
-        <ul class="rows">
-          <li>Palestre e centri fitness</li>
-          <li>Associazioni e società sportive dilettantistiche</li>
-          <li>Scuole di danza, arti marziali, nuoto</li>
-          <li>Aziende con attività sportive o di benessere per i dipendenti</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="come-h">
-    <div class="container">
-      <div class="sec-head"><h2 id="come-h">Dalla richiesta alla visita</h2></div>
-      <div class="sec-body">
-        <ol class="rows">
-          <li>Ci contatti indicando il numero di persone e il periodo.</li>
-          <li>Le confermiamo se possiamo riservare una fascia oraria.</li>
-          <li>Ogni partecipante concorda il proprio appuntamento con lo studio.</li>
-          <li>Il certificato viene rilasciato al termine della visita, se il medico conferma l'idoneità.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="richiesta-h">
-    <div class="container">
-      <div class="sec-head"><h2 id="richiesta-h">Richiesta di informazioni</h2></div>
-      <div class="sec-body">
-        <p>Ci indichi il nome della struttura, un referente, il numero indicativo di partecipanti e il periodo preferito. Eviti di inviare elenchi di nominativi o dati sanitari.</p>
-        <div class="actions"><a class="btn btn-primary btn-lg" href={mail}>Scriva allo studio</a></div>
-      </div>
-    </div>
-  </section>
 </Page>
+
+<style>
+  .group { background: var(--wash); padding-block: var(--space-8); }
+  h2 a { display: inline-block; max-width: 100%; padding-block: var(--space-2); font: var(--fw-semibold) var(--fs-lead)/1.5 'Inter Variable', sans-serif; letter-spacing: normal; }
+  .group p { margin: var(--space-2) 0; }
+</style>

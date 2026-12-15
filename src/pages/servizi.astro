@@ -3,7 +3,8 @@ import Page from '../layouts/Page.astro';
 import PriceList from '../components/PriceList.astro';
 import FaqItem from '../components/FaqItem.astro';
 import Icon from '../components/Icon.astro';
-import { site, serviceInfo } from '../data/site.js';
+import PrintSection from '../components/PrintSection.astro';
+import { site } from '../data/site.js';
 const bookHref = '/prenota/';
 const faq = [
   ['Quanto dura il certificato?', 'Il certificato non agonistico e quello ludico-motorio valgono 12 mesi dalla data di rilascio.'],
@@ -19,32 +20,31 @@ const faqSchema = {
   mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 ---
-<Page schema={faqSchema} title="Servizi e prezzi: certificato sportivo €50 | Prevenzione e Salute" description={`Certificati sportivi e visite specialistiche presso ${site.venue}, ${site.address}. Prezzi, durata e documenti da portare.`} kicker="Servizi e prezzi" heading="Certificati sportivi e visite specialistiche" intro={`Le visite si svolgono il venerdì su appuntamento presso ${site.venue}, ${site.address}.`}>
-  <section class="sec" aria-labelledby="elenco-h">
-    <div class="container">
-      <div class="sec-head"><h2 id="elenco-h">Prestazioni disponibili</h2><p>Prevenzione e Salute si avvale di professionisti qualificati.</p></div>
-      <div class="sec-body">
-        <PriceList items={serviceInfo} detailed>
-          {serviceInfo.map((s) => (
-            <a slot={s.id} class="arrow-link" href={`${bookHref}#${s.id}`}>
-              {site.onlineBookingPaused ? 'Richieda disponibilità' : s.id === 'specialistica' ? 'Prenoti una visita specialistica' : 'Prenoti questo certificato'} <Icon name="arrow" size={18} />
-            </a>
-          ))}
-        </PriceList>
-      </div>
-    </div>
-  </section>
+<Page schema={faqSchema} title={`Visite e prezzi: certificato sportivo €${site.certificatePrice} | Prevenzione e Salute`} description={`Certificati sportivi e visite specialistiche presso ${site.venue}, ${site.address}. Prezzi, durata e documenti da portare.`}>
+  <PrintSection slot="hero" sport="tennis" lead>
+    <h1>Quale certificato<br /><em>le serve?</em></h1>
+    <p>Prima di scegliere la visita, chieda alla società sportiva o alla palestra il nome esatto del certificato richiesto.</p>
+    <a class="btn btn-primary" href="#servizi" data-primary-cta>Confronti le visite <Icon name="arrow" /></a>
+  </PrintSection>
+
+  <PriceList />
+  <PrintSection sport="pilates">
+    <h2>Per un corso <em>in palestra</em></h2>
+    <p>Anche per lo stesso corso, due strutture possono chiedere certificati diversi. Prima della visita, verifichi con la segreteria se richiede il certificato non agonistico o quello ludico-motorio.</p>
+    <a class="arrow-link" href="#servizi">Riveda le due visite <Icon name="arrow" /></a>
+  </PrintSection>
 
   <section class="sec" aria-labelledby="portare-h">
     <div class="container">
       <div class="sec-head"><h2 id="portare-h">Cosa portare alla visita</h2></div>
       <div class="sec-body">
+        <p>Prevenzione e Salute si avvale di professionisti qualificati. Le visite si svolgono il venerdì su appuntamento presso {site.venue}, {site.address}.</p>
         <ul class="rows">
           <li>Documento d'identità e tessera sanitaria</li>
           <li>Eventuali referti o esami recenti</li>
           <li>Per i minori: presenza di un genitore o tutore</li>
         </ul>
-        <div class="actions"><a class="btn btn-primary btn-lg" href={bookHref} data-primary-cta>{site.onlineBookingPaused ? 'Richieda disponibilità' : 'Prenota online'} <Icon name="arrow" size={20} /></a></div>
+        <div class="actions"><a class="btn btn-primary btn-lg" href={bookHref}>{site.onlineBookingPaused ? 'Richieda disponibilità' : 'Prenota online'} <Icon name="arrow" size={20} /></a></div>
       </div>
     </div>
   </section>
@@ -58,7 +58,3 @@ const faqSchema = {
     </div>
   </section>
 </Page>
-
-<style>
-  .sec-body :global(.plist .arrow-link) { margin-top: var(--space-1); justify-self: start; }
-</style>

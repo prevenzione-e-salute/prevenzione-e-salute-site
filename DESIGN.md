@@ -1,38 +1,31 @@
-# Design system – "Civico caldo"
+# Prevenzione e Salute · Illustrated site
 
-Chosen 2026-11-16: a precise, civic layout (information first, strong wayfinding). Palette "Azzurro clinico" chosen by the doctor 2026-11-17 from four azzurro variants (renders in `Claude outputs/redesign/azzurro/`).
-Tokens live in one place: `src/layouts/Base.astro` `:root`. Shared classes are defined right below them.
+The website uses the Azzurro clinico palette and an illustrated sports poster style. The layout and shared tokens live in `src/layouts/Base.astro`. The prototype in [docs/studio](docs/studio/README.md) records the design work.
 
-## Principles
-- The service name is the page title. Price, duration, validity, location and what to bring come before any brand message.
-- Sections are separated by a 2 px dark rule (`.sec`), never by cards, coloured bands or shadows.
-- Azzurro (`--accent`) means "act" and is used for nothing else: one `.btn-primary` per view. Mark that button `data-primary-cta` so the mobile bar steps aside while it is on screen.
-- No decorative icons, badges, gradients or scroll animation. The only line above a title is the `.kicker`, which says what the page covers, not a slogan. Motion (≤ 200 ms) only confirms an interaction; movement is opted into per rule under `prefers-reduced-motion: no-preference` (colour fades stay; the send spinner just slows down).
-- Missing contacts and photos are hidden, never shown as `[placeholder]`. Exceptions: opening hours read "In arrivo" (the FAQ refers to them) and P.IVA / PEC stay in the footer.
-- Italian, formal "lei", informative only (health advertising rules).
+## Typography and layout
 
-## Tokens (Base.astro)
-| Group | Tokens |
-| --- | --- |
-| Colour | `--brand` blue, `--brand-dark` headings/rules/footer, `--brand-soft` selected states, `--accent` azzurro action (white `--on-accent` text), `--text`, `--muted` (5.6:1), `--line` hairline, `--rule` section rule, `--line-control` input edges (≥ 3:1), `--bg` cool white, `--card` form surface only |
-| Space | `--space-1…16` on a 4 px base, `--gutter` 16 / 32 px |
-| Type | Inter only, all sizes in rem so they follow the reader's text size (never set a root font-size). `--fs-body` 1.0625rem (17 px) / 1.6, `--fs-sm` 15 px, `--fs-xs` 13 px, `--fs-h1/h2/h3` (fluid, with a rem part), `--measure` 68ch. Breakpoints in em: phone layout at `width <= 51.25em` |
-| Shape | `--radius-s` 8 (inputs, tiles), `--radius-m` 10 (buttons, notes), `--radius-l` 14 (form, confirmation) |
-| Motion | `--dur-fast` 120 ms, `--dur` 200 ms, `--ease` |
+- Use the system serif stack for display headlines, with an italic phrase in brand blue. Keep price figures, instructions and controls in self-hosted Inter. Display type resets the Inter fallback adjustment.
+- Keep a white background, navy headings and footer, azzurro primary action, and a pale blue band for practical information. Give each screen one main action.
+- Header links stay in the document flow. At phone widths they form a second row. The three illustrated pages have their own actions. The quick-access bar can still show real phone and WhatsApp channels when configured.
+- Use the spacing scale, fluid section padding and shared gutters. Keep visible keyboard focus and 44 px tap targets. Let controls wrap when text is enlarged.
+- Page provides the standard title and introduction or accepts a custom hero slot. PrintSection positions a lead image to the right of the title or a smaller illustration beside supporting copy. Text comes first on phones.
 
-## Patterns
-| Pattern | Where | Use for |
+## Illustrations
+
+The six WebP prints in `public/sport/` are shared by the website and prototype. SportPrint reserves their 3:2 space, prioritises the lead image and defers supporting art. Use empty alt text for these decorative prints. Keep any essential information in text.
+
+| Route | Opening | Supporting content |
 | --- | --- | --- |
-| `.opening` + `.kicker` + `h1` + `.lead` | `Page.astro`, Home | Top of every page |
-| `.sec` > `.container` > `.sec-head` + `.sec-body` | All pages | A section: heading column + content column on desktop, stacked on phones |
-| `.facts` (`<dl>`) | Home hero, Prenota, Dove | Practical facts as label / value rows; `.facts__big` for the price, `<small>` for a condition |
-| `PriceList.astro` | Home, Servizi | Services with price, from `serviceInfo` in `src/data/site.js` |
-| `ol.rows` / `ul.rows` | Steps, checklists | Numbered or plain lists with hairlines |
-| `FaqItem.astro` | Servizi | `<details>` FAQ |
-| `InfoCallout.astro`, `.note` | Booking fallback, privacy | Short note with a sage left rule |
-| `.btn`, `.btn-primary`, `.btn-lg`, `.btn-block`, `.arrow-link` | Everywhere | Actions and inline links |
-| `MobileBar.astro` | Phones | Bottom bar: recap + Prenota, or Prenota / WhatsApp / Chiama when numbers exist |
+| Home | Swimmer and the €50 non-competitive visit | Minibasket beside the practical FAQs |
+| Visite e prezzi | Tennis and the certificate choice | Pilates beside the reminder to check the course requirements |
+| Palestre e aziende | Kettlebell and the group enquiry | Volleyball beside team arrangements |
 
-## Content sources
-- `src/data/site.js`: address, contacts, hours, prices, `serviceInfo` (approved service copy), booking services.
-- Approved copy changes go through the doctor review (TASKS.md section 4).
+## Services and appointments
+
+PriceList uses native disclosures on Home and Servizi. The scope and price stay visible while the detail and service link expand. Keep service IDs aligned with `src/data/site.js` and the fragments accepted by VisitChoice.
+
+Individual requests go to `/prenota/`. While online booking is paused the email action and preview use the same draft. Without scripts the neutral draft asks the visitor to specify the service. Copy buttons are progressive enhancements. Partner uses a distinct group email. Keep the legal footer, FAQ structured data and branch indexing rules intact.
+
+## Review checklist
+
+Build with Node 22. Check all nine routes at phone, tablet and desktop widths and enlarged text. Check the three service links on both pages, radio changes, query and fragment precedence, email line breaks, clipboard success and refusal, no-script draft, group mail, skip link and asset loading. Verify the email handoff on a real phone before release.

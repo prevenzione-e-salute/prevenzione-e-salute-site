@@ -1,0 +1,22 @@
+---
+interface Props {
+  sport: 'nuoto' | 'tennis' | 'pilates' | 'palestra' | 'pallavolo' | 'minibasket';
+  lead?: boolean;
+}
+const { sport, lead = false } = Astro.props;
+const swim = sport === 'nuoto';
+const small = swim ? 720 : 600;
+const large = swim ? 1536 : 1200;
+const base = '/sport/' + sport;
+const sizes = swim
+  ? '(max-width: 42em) 100vw, (min-width: 1640px) 1000px, 61vw'
+  : lead ? '(max-width: 42em) 90vw, (min-width: 1440px) 620px, 46vw'
+  : '(max-width: 42em) 66vw, (min-width: 1440px) 450px, 32vw';
+---
+<img src={base + '-' + small + '.webp'}
+  srcset={`${base}-${small}.webp ${small}w, ${base}${swim ? '' : '-' + large}.webp ${large}w`}
+  sizes={sizes} width={large} height={large * 2 / 3} alt=""
+  loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : 'auto'} />
+<style>
+  img { width: 100%; height: auto; }
+</style>

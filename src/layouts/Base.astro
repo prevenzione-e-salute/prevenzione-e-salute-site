@@ -76,7 +76,7 @@ const speculation = {
     --line-control: #7f93a3; /* edges of inputs and selectable tiles: ≥3:1 on white and on --bg */
     --bg: #ffffff;
     --wash: #eff7fc;
-    --radius-photo: 28px;
+
     --card: #ffffff;         /* form surface only */
     --skeleton-hi: #eef4f8;
     --on-dark: #ffffff;
@@ -90,9 +90,14 @@ const speculation = {
     /* Spacing: 4 px base */
     --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 20px;
     --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
-    --gutter: var(--space-4);
+    --gutter: max(var(--space-4), 5vw);
+    --section: clamp(var(--space-12), 6vw, 6rem);
+    --display: Georgia, 'Times New Roman', serif;
+    --fs-display: clamp(2.4rem, 4vw, 4.5rem);
+    --fs-feature: clamp(2.65rem, 5.5vw, 5.7rem);
+    --fs-base: 1rem;
 
-    /* Type: Inter only. Body 17 px / 1.6 for the warmth of a printed leaflet.
+    /* Type: self-hosted Inter for controls and prose, system serif for display.
        Sizes are rem (×16 px at the default) so they follow the reader's browser/OS text size;
        fluid sizes keep a rem part so they still grow when text is enlarged. */
     --fs-xs: 0.8125rem; --fs-sm: 0.9375rem; --fs-body: 1.0625rem; --fs-md: 1.125rem; --fs-lead: 1.1875rem;
@@ -104,7 +109,7 @@ const speculation = {
 
     /* Shape: small, precise corners */
     --radius-s: 8px;    /* inputs, selectable tiles */
-    --radius-m: 10px;   /* buttons, notes */
+    --radius-m: 6px;   /* buttons, notes */
     --radius-l: 14px;   /* form surface, confirmation */
 
     /* Motion: short, only to confirm what happened */
@@ -112,7 +117,7 @@ const speculation = {
     --dur: 200ms;
     --ease: cubic-bezier(.2, .8, .2, 1);
 
-    --header-h: 4.5rem;
+    --header-h: 5.25rem;
     --mbar-space: 0px;
     font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     /* Scale the fallback font to Inter's x-height (0.546) so text keeps its size when Inter swaps in */
@@ -120,29 +125,31 @@ const speculation = {
     color: var(--text);
     background: var(--bg);
   }
-  @media (width > 51.25em) { :root { --gutter: var(--space-8); } }
+  @media (width > 51.25em) { :root { --gutter: clamp(var(--space-8), 6.6vw, 7rem); } }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { scroll-padding-top: calc(var(--header-h) + var(--space-4)); scroll-padding-bottom: var(--mbar-space); -webkit-text-size-adjust: 100%; }
+  html { scroll-padding-top: var(--space-4); scroll-padding-bottom: var(--mbar-space); -webkit-text-size-adjust: 100%; }
   /* Motion is opt-in per rule: movement only under no-preference; colour fades stay for everyone */
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   /* Mobile: room for the bottom booking bar */
-  @media (width <= 51.25em) { :root { --mbar-space: 76px; } }
+  @media (width <= 51.25em) { :root:has([data-mbar]) { --mbar-space: 76px; } }
   :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
   .skip-link { position: absolute; left: var(--space-3); top: -100px; z-index: 100; background: var(--brand-dark); color: var(--on-dark); padding: var(--space-3) var(--space-5); border-radius: var(--radius-s); font-weight: var(--fw-bold); text-decoration: none; }
   .skip-link:focus { top: var(--space-3); }
   main:focus { outline: none; }
   /* Base size lives on body: the root font size stays the reader's own setting */
-  body { margin: 0; font-size: var(--fs-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; overflow-wrap: anywhere; font-size: var(--fs-base); line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: var(--brand); text-underline-offset: 3px; }
   a:hover { color: var(--brand-dark); }
   img { max-width: 100%; display: block; }
-  .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 var(--gutter); }
+  .container { width: 100%; max-width: calc(1250px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
   .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
   /* Headings */
   h1, h2, h3 { color: var(--brand-dark); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; font-weight: var(--fw-bold); }
-  h1 { font-size: var(--fs-h1); letter-spacing: -0.03em; margin: 0 0 var(--space-5); }
+  h1, h2, .display { font-family: var(--display); font-size-adjust: none; font-weight: 400; line-height: 1.04; letter-spacing: -.045em; }
+  h1 em, h2 em { color: var(--brand); }
+  h1 { font-size: var(--fs-h1); margin: 0 0 var(--space-5); }
   h2 { font-size: var(--fs-h2); margin: 0 0 var(--space-4); }
   h3 { font-size: var(--fs-h3); margin: 0 0 var(--space-2); letter-spacing: -0.01em; }
   p, li, dd { text-wrap: pretty; }
@@ -151,9 +158,9 @@ const speculation = {
   .lead { font-size: var(--fs-lead); color: var(--muted); max-width: 40em; margin: 0; }
 
   /* Buttons: one primary (azzurro) per view, everything else outlined */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-5); border-radius: 2rem; font: inherit; font-size: var(--fs-body); font-weight: var(--fw-semibold); line-height: 1.2; text-decoration: none; cursor: pointer; border: 2px solid var(--brand); color: var(--brand-dark); background: transparent; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-m); font: inherit; font-size: var(--fs-base); font-weight: var(--fw-semibold); line-height: 1.3; text-decoration: none; cursor: pointer; border: 2px solid var(--brand); color: var(--brand-dark); background: transparent; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
   .btn:hover { background: var(--brand-soft); color: var(--brand-dark); }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: var(--fw-bold); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); gap: var(--space-4); }
   .btn-primary:hover { color: var(--on-accent); background: var(--accent-dark); border-color: var(--accent-dark); }
   .btn-lg { min-height: 54px; padding: 0 var(--space-6); font-size: var(--fs-md); }
   .btn-block { display: flex; width: 100%; justify-content: space-between; }
@@ -164,13 +171,13 @@ const speculation = {
   /* ---- Page structure ---- */
   /* Page opening: kicker, title, intro */
   .opening { padding: var(--space-10) 0 var(--space-8); }
-  main > .opening { background: var(--wash); margin-bottom: var(--space-10); }
+  .opening h1 { font-size: var(--fs-display); }
   .opening h1 { max-width: 22ch; }
   /* Section: dark rule on top, heading column + content column on desktop */
   .sec { padding: 0 0 var(--space-12); }
   .sec > .container { display: grid; gap: var(--space-4) var(--space-8); }
   .sec > .container::before { content: ''; grid-column: 1 / -1; border-top: 2px solid var(--rule); margin-bottom: var(--space-2); }
-  .sec-head h2 { margin: 0; }
+  .sec-head h2 { margin: 0; font-size: clamp(1.75rem, 2.6vw, 2.75rem); }
   .sec-head p { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--fs-sm); }
   .sec-body { min-width: 0; max-width: var(--measure); }
   .sec-body > :first-child { margin-top: 0; }

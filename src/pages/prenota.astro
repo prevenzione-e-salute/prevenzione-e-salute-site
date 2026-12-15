@@ -6,9 +6,9 @@ import BookingForm from '../components/BookingForm.astro';
 import VisitChoice from '../components/VisitChoice.astro';
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
 const paused = site.onlineBookingPaused;
-const heading = paused ? 'Disponibilità per una visita' : 'Prenoti la sua visita';
+const heading = paused ? 'Richiesta di visita' : 'Prenoti la sua visita';
 const intro = paused
-  ? `Le visite iniziano ${site.firstClinic.it}. Può già scrivere allo studio per chiedere disponibilità.`
+  ? `${site.venue}, ${site.address}. ${site.availability} Prima giornata: ${site.firstClinic.it}.`
   : `Il venerdì su appuntamento presso ${site.venue}, ${site.address}.`;
 ---
 <Page title={`${heading} | Prevenzione e Salute – Milano`} description={intro} heading={heading} intro={intro}>
@@ -18,7 +18,6 @@ const intro = paused
     </div>
     <aside class="book__facts" aria-labelledby="prima-h">
       <h2 id="prima-h">Prima della visita</h2>
-      <p data-visit-summary aria-live="polite" hidden></p>
       <p><strong>{site.venue}</strong><br />{site.address}<br /><a class="arrow-link" href={site.mapsUrl}>Indicazioni stradali</a></p>
       <p>Porti un documento d’identità e la tessera sanitaria. Per i minori è necessaria la presenza di un genitore o tutore.</p>
       <p class="small">{paused
@@ -58,12 +57,11 @@ const intro = paused
   /* Grid items default to min-width:auto: the swipeable day strip would widen the page */
   .book > * { min-width: 0; }
   .book__facts { background: var(--wash); border-radius: var(--radius-l); padding: var(--space-6); font-size: var(--fs-sm); }
-  .book__facts h2 { font-size: var(--fs-md); }
+  .book__facts h2 { font-size: var(--fs-h2); }
   .book__facts p:last-child { margin-bottom: 0; }
-  [data-visit-summary] { font-weight: var(--fw-semibold); color: var(--brand-dark); }
   @media (width > 51.25em) {
     .book { grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); align-items: start; column-gap: var(--space-12); padding-bottom: var(--space-16); }
-    .book__facts { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+    .book__facts { grid-column: 2; grid-row: 1; position: sticky; top: var(--space-6); }
     .book__form { grid-column: 1; grid-row: 1; }
   }
 </style>

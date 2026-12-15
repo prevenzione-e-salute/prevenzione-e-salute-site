@@ -1,6 +1,6 @@
 # Prevenzione e Salute · Sports certificates in Milan
 
-[Open the new concept](concept.html). Use the navigation to compare Home, Visite e prezzi and Palestre e aziende. Keep the WebP files beside the HTML. This is a local design study. The website and its booking system are unchanged.
+[Open the new concept](concept.html). Use the navigation to compare Home, Visite e prezzi and Palestre e aziende. This historical prototype reads its artwork from `../../public/sport/`. See [the implementation guide](../../DESIGN.md) for the Astro site. The prototype simulates an appointment dialog. The site uses the existing Prenota route.
 
 ## Direction
 
@@ -45,7 +45,7 @@ Review of the local production build at `084148f` in Chromium, at 320, 390, 820 
 - **Prenota** asks “Quale visita le serve?” even when someone has just chosen one. The correct radio is already checked. The three full descriptions and introductory text still push the email action beyond the first screen. The weekday hours a visitor needs to propose a time are missing from the main booking content.
 - **The visual language changes mid-journey.** Home uses a rounded photo, pills and three white cards on blue. Servizi switches to a dense ruled list. Prenota goes back to three large boxes. The shared blue title bands give “Contatti” and “Contatti e orari” separate lines, yet provide no directions. On Partner the header's patient action competes with the group inquiry.
 
-## Proposed work after approval
+## Original implementation plan
 
 1. **Home and Prenota together.** Establish the typography, spacing and action hierarchy in the shared layout. Use the same service names, order and price alignment on both pages. Render the location and recurring hours from the same data. The launch date belongs in a removable line, with a specific review on 8 January 2027. Keep the launch notice off Servizi. Show what happens when the patient opens an email and who confirms the visit.
 2. **Servizi, Contatti and Partner.** Give each a distinct first task. On Servizi compare the two certificates and make the scope of the resting ECG clear. Keep the release condition and FAQ in sync. On Contatti lead with La Studioteca, Viale Abruzzi 66, Milan, Friday hours and directions. On Partner give the group email the only filled action and keep individual requests accessible through navigation. Apply the shared shell to secondary pages without changing their legal text or indexing.

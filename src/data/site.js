@@ -12,6 +12,7 @@ export const site = {
   address,
   venue,
   street,
+  fridayHours,
   mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
   // Contact channels: leave empty until they really work. An empty field is hidden on the
   // site and left out of the structured data; filling it in shows it everywhere at once.

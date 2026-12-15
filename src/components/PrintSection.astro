@@ -1,0 +1,24 @@
+---
+import SportPrint from './SportPrint.astro';
+const { sport, lead = false } = Astro.props;
+---
+<section class:list={['container', 'print-section', { feature: lead, story: !lead }]}>
+  <div><slot /></div>
+  <SportPrint sport={sport} lead={lead} />
+</section>
+<style>
+  .print-section { display: grid; align-items: center; gap: var(--space-6); padding-block: var(--section); }
+  .feature { padding-block: var(--space-8); }
+  .story { border-top: 1px solid var(--line); }
+  .feature :global(h1) { font-size: var(--fs-feature); }
+  .feature :global(p) { max-width: 36ch; font-size: var(--fs-body); }
+  .story :global(h2) { font-size: var(--fs-display); }
+  .story :global(p) { max-width: 54ch; }
+  .story :global(img) { width: 72%; margin: auto; }
+  @media (width > 42em) {
+    .feature { grid-template-columns: 1fr 1.08fr; gap: 6%; padding-block: var(--section); }
+    .feature :global(p) { margin-block: var(--space-6) var(--space-8); font-size: var(--fs-lead); }
+    .story { grid-template-columns: 4fr 6fr; gap: 10%; }
+    .story :global(img) { order: -1; width: 100%; }
+  }
+</style>

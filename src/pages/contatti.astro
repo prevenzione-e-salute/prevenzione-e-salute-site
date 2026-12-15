@@ -2,11 +2,11 @@
 import Page from '../layouts/Page.astro';
 import { site, contactChannels } from '../data/site.js';
 import Icon from '../components/Icon.astro';
-const bookHref = '/prenota/'; // always via Prenota, so the privacy gate is shown first
+const bookHref = '/prenota/';
 // Only channels that exist are listed; the rest stay off the page until provided
 const channels = contactChannels();
 ---
-<Page title={`Contatti e orari | ${site.venue} – ${site.address}`} description={`Visite il venerdì su appuntamento presso ${site.venue}, ${site.address}. Contatti e indicazioni per raggiungere lo studio.`} kicker="Contatti" heading="Contatti e orari">
+<Page title={`Contatti e orari | ${site.venue} – ${site.address}`} description={`Visite il venerdì su appuntamento presso ${site.venue}, ${site.address}. Contatti e indicazioni per raggiungere lo studio.`} heading="Contatti e orari">
   <section class="sec" aria-labelledby="dove-h">
     <div class="container">
       <div class="sec-head"><h2 id="dove-h">Dove</h2></div>
@@ -31,14 +31,16 @@ const channels = contactChannels();
             {channels.map((c) => <div><dt>{c.label}</dt><dd><a href={c.href}>{c.value}</a></dd></div>)}
           </dl>
         )}
-        {site.onlineBookingPaused ? (
-          <p class:list={{ 'mt-6': channels.length > 0 }}>Per chiedere disponibilità scriva indicando il venerdì che preferisce a partire dall’8 gennaio. Eviti di inviare dati sanitari via email.</p>
-        ) : (
-          <>
-            <p class:list={{ 'mt-6': channels.length > 0 }}>Per fissare un appuntamento scelga giorno e orario nel calendario online.</p>
-            <div class="actions"><a class="btn btn-primary btn-lg" href={bookHref} data-primary-cta>Prenota online <Icon name="arrow" size={20} /></a></div>
-          </>
-        )}
+        <p class:list={{ 'mt-6': channels.length > 0 }}>
+          {site.onlineBookingPaused
+            ? `Per chiedere disponibilità scriva indicando il venerdì che preferisce a partire da ${site.firstClinic.it}. Eviti di inviare dati sanitari via email.`
+            : 'Per fissare un appuntamento scelga giorno e orario nel calendario online.'}
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={bookHref} data-primary-cta>
+            {site.onlineBookingPaused ? 'Richieda una visita' : 'Prenota online'} <Icon name="arrow" />
+          </a>
+        </div>
       </div>
     </div>
   </section>
