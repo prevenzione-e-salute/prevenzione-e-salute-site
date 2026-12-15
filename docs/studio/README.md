@@ -1,34 +1,35 @@
-# Prevenzione e Salute · Design proposal
+# Prevenzione e Salute · Choose a visit once
 
-For review by Cristian. This study covers the patient journey from choosing a service to requesting a Friday appointment. The current website and booking system stay in place until the design is approved.
+Cristian has confirmed the original Azzurro clinico palette. The proposal changes the structure, hierarchy and route to an appointment. Production stays untouched pending approval.
 
-## Targa
+## The opening is the service selector
 
-[Open the interactive study](concept.html). Choose any service, change the selection, then expand “Anteprima dell’email”. The prototype uses static example copy, sends nothing and disables external links. Only Home and the request screen are represented.
+A patient arriving from a gym can compare two €50 certificates, see when the studio is open and start the right request in the same place. Someone following a direct service link goes straight to the matching request.
 
-Borrow the proportions of a Milanese door plaque for the €50 summary. Carry the navy ink through the name, headlines and fine rules. Use warm paper, a restrained brass accent, serif titles and sans-serif controls. These palette and type changes need design approval. Keep the runner out of the opening. Any future photograph should help patients recognise the actual entrance, with permission.
+| Today | Proposed |
+| --- | --- |
+| The first screen promotes one certificate alongside a runner. | The three visits share one aligned list. Show the difference between the two certificates where the choice is made. |
+| A second section lists the services again in cards. | Each row shows name, scope and price. Keep the detailed explanation with the selected service. |
+| Friday hours are near the bottom under “Dove”. | Give the weekly schedule and La Studioteca address a permanent place next to the choice. Keep the first clinic date separate so it can retire. |
+| Prenota repeats three long descriptions before the mail action. | Carry the selection forward, show the selected service, price and draft, and offer “Cambia visita”. Never ask for the same decision twice. |
+| The same pale banner introduces unrelated pages. | Open each page with its actual task. A comparison belongs on Servizi, directions on Contatti and a group inquiry on Partner. |
 
-The prototype moves the email action to 645 px on a 390 × 844 phone, including the demo notice. The first screen shows location, hours and price. Keep the printed price list and draft preview. Omit calendar slots, personal-data fields and animated ECG decoration. In production, reuse the existing email drafts and keep the service data in one place. The complete website still needs navigation to Partner and Contatti, full legal information and working external links.
+### How the layout should work
 
-## Where Opus and Gemini 4 Neon agree
+**Desktop.** Use a shared baseline for names and right-aligned prices, with figures aligned vertically. Give the operating hours their own column. Make the typography and space between groups establish the hierarchy. Reserve filled blue for the action. Remove the stock runner, price plaque, decorative ECG line, capsule buttons and separate promotional bands. An approved photograph of the actual entrance would be useful beside directions.
 
-Both reviewed `084148f`. Opus designed the initial interactive study. Gemini 4 Neon completed a separate read-only review on Cristian’s MacBook Air. Both arrived at the same reference point, a Milanese studio door plate and a printed tariff sheet. Both would retire the generic runner, pill buttons and three equal cards, put Friday hours and the price in the opening, and let the patient see the email draft. Gemini also identified the abrupt shift from rounded cards to the ruled grid lower on Home. Use the same ruled rows throughout the journey.
+**Phone.** Keep the same reading order. Make the whole service row selectable and keep its price in sight. The active row must be recognisable without colour. The header scrolls away. Do not stack sticky bars. Let text grow naturally on narrow screens.
 
-## Where the proposals differ
+**Colour.** Inherit the existing tokens from `src/layouts/Base.astro`. White canvas, navy `#12385a`, brand blue `#1f6a9a`, primary action `#1f78b4`, soft blue `#e3f0f8` and wash `#eff7fc`. No new theme, logo or font dependency is required.
 
-| Decision | Opus · Targa | Gemini · Targa e Scheda | Recommendation |
-| --- | --- | --- | --- |
-| Opening | A brass plate beside a large headline | A compact, ruled fact sheet above the action | Keep a flat, lightly tinted plate. On phones put price, duration, validity and the in-studio ECG together before the button. Tie the ECG explicitly to the non-competitive visit. |
-| Colour and identity | Navy, brass, animated ECG line | Slate, terracotta action, PS monogram | Keep navy and brass for continuity with the study. Use a simple wordmark, omit the animation and defer a new logo. Reserve the strongest colour for the action. |
-| Type | System serif and sans | Newsreader or Source Serif 4 with IBM Plex Sans | Start with the study’s serif and existing self-hosted Inter for controls. Align prices and hours with tabular figures. Check line breaks on actual phones before adding fonts. |
-| Email | Four steps including example Fridays, time band and contact fields | Two steps with compact service rows, draft and copy fallback | Adopt the two-step flow. Keep the selected visit and price immediately above “Apra la bozza email”. Expand the full draft on demand. Leave dates and personal details to the mail app. |
+## What survives the two reviews
 
-### Changes from the interactive study for implementation
+Opus and Gemini 4 Neon independently identified the anonymous runner, repeated card grids and scattered practical facts at `084148f`. Both favoured a printed price list and visible email draft. The earlier palette and door-plaque treatments are retired.
 
-- On mobile let the header scroll away. Keep one bottom action only while the main action is out of view. Place a short “Promemoria visita” below the email action on phones and beside it on desktop, with venue, hours, documents and changes to an appointment.
-- Show a selectable address and “Copia indirizzo email” with confirmation and a manual fallback. The prototype only displays the address. Make it clear that the studio must reply to confirm the appointment.
-- Gemini flagged a date mismatch risk, verified at `src/components/VisitChoice.astro:46`. The current paragraph hardcodes “dall’8 gennaio” while the draft reads `site.firstClinic.it`. Use the shared value and test a different start date in a preview. Remove the introductory date wording after launch.
-- Test Gemini’s concern that a formal price sheet could feel austere. Ask a first-time visitor to identify the €50 visit, Friday hours and next action on a phone. Keep those facts prominent. If Medaid returns, review a clearly labelled handoff first and evaluate the embedded calendar separately.
+- **Opus** proposed a four-step form with preferred dates and personal fields. Keep its useful live draft preview. Leave personal details in the patient’s mail app and never present sample Fridays as available.
+- **Gemini 4 Neon** proposed two steps, compact rows and a copy fallback. Use this sequence. Show the selected service and price beside the email action, with a selectable address if clipboard access fails.
+- **Production routing** keeps `/prenota/` and existing service fragments. A preview can change the view in place. In Astro use the same request component for a selected service and direct links. Preserve the neutral draft when scripts are unavailable. Keep calendar activation separate.
+- **Content** stays in `src/data/site.js`. Replace the hardcoded January wording in `VisitChoice.astro` and `contatti.astro` with the shared date during implementation. Test both against a changed date. Scope the in-studio resting ECG to the non-competitive visit.
 
 ## What the current site makes hard
 
