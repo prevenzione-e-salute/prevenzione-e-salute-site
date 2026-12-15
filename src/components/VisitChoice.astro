@@ -6,18 +6,21 @@ import Icon from './Icon.astro';
 const paused = site.onlineBookingPaused;
 // One draft per service, so the studio can answer without asking which visit or which day.
 // Only name and phone are asked for (no health data), as in the booking form.
+// Without a service (the no-JS default, where the radios cannot update the link) the patient
+// writes the service in. Lines end in CRLF, as RFC 6068 requires for mailto bodies.
 const mailHref = (service) => {
-  const subject = `Richiesta appuntamento – ${service.short}`;
+  const subject = service ? `Richiesta appuntamento – ${service.short}` : 'Richiesta appuntamento';
   const body = [
-    `Buongiorno, vorrei un appuntamento presso ${site.venue} per: ${service.label}.`,
-    '',
+    ...(service
+      ? [`Buongiorno, vorrei un appuntamento presso ${site.venue} per: ${service.label}.`, '']
+      : [`Buongiorno, vorrei un appuntamento presso ${site.venue}.`, '', 'Visita (certificato non agonistico, ludico-motorio o visita specialistica):']),
     `Venerdì preferito (a partire da ${site.firstClinic.it}):`,
     'Fascia oraria preferita (mattina o pomeriggio):',
     'Nome e cognome:',
     'Telefono:',
     '',
     'Grazie.',
-  ].join('\n');
+  ].join('\r\n');
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 ---
@@ -41,7 +44,7 @@ const mailHref = (service) => {
       <>
         <h2>Richieda un appuntamento via email</h2>
         <p>Indichi un venerdì a partire dall’8 gennaio. L’appuntamento è fissato solo quando lo studio le risponde confermando giorno e ora: attenda la conferma prima di presentarsi. Eviti di inviare dati sanitari.</p>
-        <a class="btn btn-primary" data-primary-cta data-mail-cta href={mailHref(booking.services[0])}>Scriva allo studio <Icon name="arrow" /></a>
+        <a class="btn btn-primary" data-primary-cta data-mail-cta href={mailHref()}>Scriva allo studio <Icon name="arrow" /></a>
         <p class="small">{site.email}</p>
         <p class="small">Si aprirà la sua app di posta con la richiesta già impostata.</p>
       </>
@@ -60,8 +63,10 @@ const mailHref = (service) => {
   const summary = document.querySelector('[data-visit-summary]');
   const mailCta = document.querySelector<HTMLAnchorElement>('[data-mail-cta]');
   function selectFromLink() {
-    const requested = location.hash.slice(1) || new URLSearchParams(location.search).get('servizio');
-    const selected = Array.from(options).find(option => option.value === requested) ?? options[0];
+    // A recognised fragment wins, then a recognised ?servizio=, then the first service
+    const list = Array.from(options);
+    const find = (id: string | null) => list.find(option => option.value === id);
+    const selected = find(location.hash.slice(1)) ?? find(new URLSearchParams(location.search).get('servizio')) ?? list[0];
     if (selected) {
       selected.checked = true;
       updateSummary(selected);
