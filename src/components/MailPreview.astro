@@ -1,0 +1,45 @@
+---
+import { site } from '../data/site.js';
+interface Props { subject: string; body: string }
+const { subject, body } = Astro.props;
+---
+<details class="mail-preview">
+  <summary>Anteprima e copia dell’email</summary>
+  <p><strong>A:</strong> <span id="mail-address">{site.email}</span></p>
+  <p><strong>Oggetto:</strong> <span id="mail-subject">{subject}</span></p>
+  <div id="mail-text">{body}</div>
+  <div class="copy" hidden>
+    <button type="button" class="btn" data-copy="mail-text">Copia testo</button>
+    <button type="button" class="btn" data-copy="mail-address">Copia indirizzo</button>
+  </div>
+  <p role="status" class="small" id="copy-status"></p>
+</details>
+
+<script>
+  const controls = document.querySelector<HTMLElement>('.mail-preview .copy');
+  const status = document.querySelector('#copy-status');
+  if (controls && status) {
+    for (const button of controls.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+      button.addEventListener('click', async () => {
+        const source = document.getElementById(button.dataset.copy || '');
+        if (!source) return;
+        try {
+          await navigator.clipboard.writeText(source.textContent || '');
+          status.textContent = source.id === 'mail-text' ? 'Testo copiato.' : 'Indirizzo copiato.';
+        } catch {
+          window.getSelection()?.selectAllChildren(source);
+          status.textContent = 'Copia automatica non disponibile. Copi manualmente il testo selezionato.';
+        }
+      });
+    }
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  summary { padding-block: var(--space-3); cursor: pointer; color: var(--brand); }
+  p { margin: 0 0 var(--space-2); }
+  #mail-text { white-space: pre-wrap; background: var(--bg); padding: var(--space-3); border: 1px solid var(--line-control); border-radius: var(--radius-s); margin-block: var(--space-3); }
+  .copy { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  [role="status"]:not(:empty) { margin-top: var(--space-2); }
+</style>

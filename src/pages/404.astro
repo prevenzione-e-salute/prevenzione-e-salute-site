@@ -1,14 +1,13 @@
 ---
 import Page from '../layouts/Page.astro';
-import { site } from '../data/site.js';
-const bookHref = site.onlineBookingPaused ? '/contatti/' : '/prenota/';
+import { visitAction } from '../data/site.js';
 ---
 <Page noindex title="Pagina non trovata | Prevenzione e Salute" description="La pagina cercata non esiste o è stata spostata." kicker="Errore 404" heading="Pagina non trovata" intro="La pagina che cerca non esiste o è stata spostata.">
   <div class="container pad">
     <div class="actions">
-      <a class="btn btn-primary" href={bookHref} data-primary-cta>{site.onlineBookingPaused ? 'Contatti lo studio' : 'Prenota la visita'}</a>
-      <a class="btn" href="/servizi/">Servizi e prezzi</a>
-      <a class="btn" href="/">Torna alla home</a>
+      <a class="btn btn-primary" href="/prenota/" data-primary-cta>{visitAction}</a>
+      <a class="btn" href="/servizi/">Visite e prezzi</a>
+      <a class="btn" href="/">Torni alla home</a>
     </div>
   </div>
 </Page>

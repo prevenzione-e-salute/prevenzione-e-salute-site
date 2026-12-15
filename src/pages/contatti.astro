@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { site, contactChannels } from '../data/site.js';
+import { site, visitAction, contactChannels } from '../data/site.js';
 import Icon from '../components/Icon.astro';
 const bookHref = '/prenota/';
 // Only channels that exist are listed; the rest stay off the page until provided
@@ -38,7 +38,7 @@ const channels = contactChannels();
         </p>
         <div class="actions">
           <a class="btn btn-primary" href={bookHref} data-primary-cta>
-            {site.onlineBookingPaused ? 'Richieda una visita' : 'Prenota online'} <Icon name="arrow" />
+            {visitAction} <Icon name="arrow" />
           </a>
         </div>
       </div>

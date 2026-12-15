@@ -4,7 +4,7 @@ import PriceList from '../components/PriceList.astro';
 import FaqItem from '../components/FaqItem.astro';
 import Icon from '../components/Icon.astro';
 import PrintSection from '../components/PrintSection.astro';
-import { site } from '../data/site.js';
+import { site, visitAction } from '../data/site.js';
 const bookHref = '/prenota/';
 const faq = [
   ['Quanto dura il certificato?', 'Il certificato non agonistico e quello ludico-motorio valgono 12 mesi dalla data di rilascio.'],
@@ -24,7 +24,10 @@ const faqSchema = {
   <PrintSection slot="hero" sport="tennis" lead>
     <h1>Quale certificato<br /><em>le serve?</em></h1>
     <p>Prima di scegliere la visita, chieda alla società sportiva o alla palestra il nome esatto del certificato richiesto.</p>
-    <a class="btn btn-primary" href="#servizi" data-primary-cta>Confronti le visite <Icon name="arrow" /></a>
+    <div class="actions">
+      <a class="btn btn-primary" href={bookHref} data-primary-cta>{visitAction} <Icon name="arrow" /></a>
+      <a class="arrow-link" href="#servizi">Confronti le visite</a>
+    </div>
   </PrintSection>
 
   <PriceList />
@@ -44,7 +47,7 @@ const faqSchema = {
           <li>Eventuali referti o esami recenti</li>
           <li>Per i minori: presenza di un genitore o tutore</li>
         </ul>
-        <div class="actions"><a class="btn btn-primary btn-lg" href={bookHref}>{site.onlineBookingPaused ? 'Richieda disponibilità' : 'Prenota online'} <Icon name="arrow" size={20} /></a></div>
+        <div class="actions"><a class="btn btn-primary btn-lg" href={bookHref}>{visitAction} <Icon name="arrow" size={20} /></a></div>
       </div>
     </div>
   </section>

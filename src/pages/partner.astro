@@ -1,11 +1,12 @@
 ---
 import Page from '../layouts/Page.astro';
 import PrintSection from '../components/PrintSection.astro';
+import MailPreview from '../components/MailPreview.astro';
 import Icon from '../components/Icon.astro';
 import { site, serviceInfo } from '../data/site.js';
 const certificates = serviceInfo.filter(item => item.validity);
-const subject = encodeURIComponent('Palestre e aziende · Richiesta appuntamenti');
-const body = encodeURIComponent([
+const subject = 'Palestre e aziende · Richiesta appuntamenti';
+const body = [
   'Buongiorno, vorrei informazioni sulle visite per i nostri iscritti o dipendenti.',
   '',
   'Struttura:',
@@ -14,8 +15,8 @@ const body = encodeURIComponent([
   'Periodo preferito:',
   '',
   'Grazie.',
-].join('\r\n'));
-const mail = site.email ? `mailto:${site.email}?subject=${subject}&body=${body}` : '/contatti/';
+].join('\r\n');
+const mail = site.email ? `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` : '/contatti/';
 ---
 <Page title="Certificati sportivi per palestre e aziende | Prevenzione e Salute" description={`Visite per iscritti e dipendenti presso ${site.venue}, ${site.address}. Come richiedere appuntamenti per un gruppo.`}>
   <PrintSection slot="hero" sport="palestra" lead>
@@ -26,10 +27,12 @@ const mail = site.email ? `mailto:${site.email}?subject=${subject}&body=${body}`
 
   <section class="group" id="gruppo" aria-labelledby="gruppo-h">
     <div class="container">
-      <h2 id="gruppo-h"><a href={mail}>{site.email || 'Contatti lo studio'}</a></h2>
+      <h2 id="gruppo-h">Richieste per gruppi</h2>
+      <a class="address" href={mail}>{site.email || 'Contatti lo studio'}</a>
       <p>Indichi la struttura, un referente, il numero di persone e il periodo preferito. Eviti di inviare elenchi di nominativi o dati sanitari.</p>
       <p>{site.venue}, {site.address} · {site.availability}</p>
       <p>Prima giornata di visite: <time datetime={site.firstClinic.date}>{site.firstClinic.it}</time>.</p>
+      {site.email && <MailPreview subject={subject} body={body} />}
     </div>
   </section>
   <PrintSection sport="pallavolo">
@@ -58,6 +61,7 @@ const mail = site.email ? `mailto:${site.email}?subject=${subject}&body=${body}`
 
 <style>
   .group { background: var(--wash); padding-block: var(--space-8); }
-  h2 a { display: inline-block; max-width: 100%; padding-block: var(--space-2); font: var(--fw-semibold) var(--fs-lead)/1.5 'Inter Variable', sans-serif; letter-spacing: normal; }
+  .address { min-height: 44px; display: inline-block; max-width: 100%; padding-block: var(--space-2); font: var(--fw-semibold) var(--fs-lead)/1.5 'Inter Variable', sans-serif; letter-spacing: normal; }
+  .group :global(.mail-preview) { max-width: var(--measure); }
   .group p { margin: var(--space-2) 0; }
 </style>

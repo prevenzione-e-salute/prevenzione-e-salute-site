@@ -6,6 +6,7 @@ import { site } from '../data/site.js';
 const { title, description, lang = 'it', schema, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
+const ogAlt = `${site.name} – Certificati medici per lo sport. ${site.venue} · ${site.address}.`;
 const robots = noindex || !site.indexable ? 'noindex, follow' : null;
 const schemas = schema ? [schema].flat() : [];
 const notApi = { not: { href_matches: '/api/*' } };
@@ -42,11 +43,12 @@ const speculation = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Prevenzione e Salute – certificato medico sportivo non agonistico a Milano, €50" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
 
     <!-- Prefetch same-site pages on hover/pointer-down; prerender all but /prenota/, whose script loads slots on arrival -->
     <script type="speculationrules" is:inline set:html={JSON.stringify(speculation)} />
@@ -165,7 +167,7 @@ const speculation = {
   .btn-lg { min-height: 54px; padding: 0 var(--space-6); font-size: var(--fs-md); }
   .btn-block { display: flex; width: 100%; justify-content: space-between; }
   /* Inline text link with an icon; wraps like text so the icon stays next to the last word */
-  .arrow-link { display: inline-block; padding: 10px 0; font-weight: var(--fw-semibold); color: var(--brand-dark); }
+  .arrow-link { display: inline-block; min-height: 44px; padding: 10px 0; font-weight: var(--fw-semibold); color: var(--brand-dark); }
   .arrow-link .icon { color: var(--brand); vertical-align: -3px; margin: 0 2px; }
 
   /* ---- Page structure ---- */
@@ -194,6 +196,8 @@ const speculation = {
   .facts > div { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
   .facts dt { flex: 0 0 var(--facts-label, 7.5rem); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--muted); padding-top: 1px; }
   .facts dd { flex: 1 1 12rem; min-width: 0; margin: 0; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .facts dd a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; }
+  .facts > div:has(dd a) { align-items: center; padding-block: 0; }
   .facts .facts__big { font-size: 1.5rem; font-weight: var(--fw-bold); color: var(--brand-dark); line-height: 1.2; letter-spacing: -0.01em; }
   .facts small { display: block; font-size: var(--fs-sm); font-weight: 400; color: var(--muted); margin-top: 2px; line-height: 1.45; }
 

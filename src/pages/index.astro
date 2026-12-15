@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import SportPrint from '../components/SportPrint.astro';
 import PriceList from '../components/PriceList.astro';
 import FaqItem from '../components/FaqItem.astro';
-import { site, clinicSchema } from '../data/site.js';
+import { site, visitAction, clinicSchema } from '../data/site.js';
 ---
 <Page
   title={`Certificato medico sportivo a Milano – €${site.certificatePrice} | Prevenzione e Salute`}
@@ -13,10 +13,10 @@ import { site, clinicSchema } from '../data/site.js';
   <section class="hero" slot="hero">
     <div class="container">
       <h1>Certificati medici<br /><em>per lo sport.</em></h1>
-      <p>A Milano, il venerdì su appuntamento.<br />Visita non agonistica con ECG a riposo in studio, <strong>{site.certificatePrice}&nbsp;€.</strong></p>
+      <p>A Milano, il venerdì su appuntamento.<br />Visita non agonistica con ECG a riposo in studio, <strong>€{site.certificatePrice}.</strong></p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/prenota/#certificato" data-primary-cta>
-          {site.onlineBookingPaused ? 'Richieda una visita' : 'Prenoti una visita'} <Icon name="arrow" />
+          {visitAction} <Icon name="arrow" />
         </a>
         <a href="#servizi">Visite e prezzi</a>
       </div>
@@ -78,7 +78,7 @@ import { site, clinicSchema } from '../data/site.js';
   dd { margin: var(--space-1) 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
   dd span { display: block; }
   .info > div:last-child { grid-column: 1/-1; border-top: 1px solid var(--line); padding-top: var(--space-3); }
-  .before { display: grid; border-top: 1px solid var(--line); padding-block: var(--section); }
+  .before { display: grid; row-gap: var(--space-5); border-top: 1px solid var(--line); padding-block: var(--section); }
   .before > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
   .before :global(img) { width: 40%; max-width: 370px; }
   h2 { font-size: var(--fs-display); }

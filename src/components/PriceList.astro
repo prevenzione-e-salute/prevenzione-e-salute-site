@@ -1,5 +1,5 @@
 ---
-import { booking, serviceInfo, site } from '../data/site.js';
+import { booking, serviceInfo, visitAction } from '../data/site.js';
 import Icon from './Icon.astro';
 ---
 <section class="container prices" id="servizi" aria-labelledby="prezzi-h">
@@ -12,10 +12,11 @@ import Icon from './Icon.astro';
           <span class="display">{name}</span>
           <span class="scope">{service.summary}</span>
           <strong>{service.price}</strong>
+          <span class="toggle" aria-hidden="true"></span>
         </summary>
         <p>{service.details}</p>
         <a class="arrow-link" href={`/prenota/#${service.id}`}>
-          {site.onlineBookingPaused ? 'Richieda disponibilità' : 'Prenoti la visita'}
+          {visitAction}
           <span class="visually-hidden"> — {name}</span>
           <Icon name="arrow" size={18} />
         </a>
@@ -31,9 +32,9 @@ import Icon from './Icon.astro';
   details:last-of-type { border-bottom: 1px solid var(--line); }
   summary { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(32%) 1.25rem; gap: var(--space-2); align-items: center; padding-block: var(--space-5); color: var(--brand-dark); cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary:hover, summary::after { color: var(--brand); }
-  summary::after { content: '+'; font-size: 1.6rem; text-align: center; }
-  details[open] summary::after { content: '−'; }
+  summary:hover, .toggle::after { color: var(--brand); }
+  .toggle::after { display: block; content: '+'; font-size: 1.6rem; text-align: center; }
+  details[open] .toggle::after { content: '−'; }
   .display { font-size: clamp(1.35rem, 2.2vw, 2.2rem); letter-spacing: -.025em; line-height: 1.15; }
   .scope { grid-column: 1 / -1; grid-row: 2; font-size: var(--fs-sm); color: var(--muted); }
   strong { font-size: var(--fs-sm); text-align: end; }

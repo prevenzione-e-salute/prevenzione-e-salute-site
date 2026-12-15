@@ -1,6 +1,7 @@
 ---
 import { booking, site } from '../data/site.js';
 import MedaidBooking from './MedaidBooking.astro';
+import MailPreview from './MailPreview.astro';
 import Icon from './Icon.astro';
 
 const paused = site.onlineBookingPaused;
@@ -21,12 +22,12 @@ const mailDraft = (service?: typeof booking.services[number]) => {
     '',
     'Grazie.',
   ].join('\r\n');
-  return { body, href: `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
+  return { subject, body, href: `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
 };
 const neutral = mailDraft();
 ---
 <div class="visit-choice">
-  <fieldset>
+  <fieldset hidden={paused}>
     <legend>Quale visita le serve?</legend>
     {booking.services.map((service, index) => (
       <label>
@@ -43,16 +44,8 @@ const neutral = mailDraft();
       <>
         <p>Indichi il venerdì e la fascia oraria che preferisce. Attenda la conferma dello studio con giorno e ora. Non invii dati sanitari.</p>
         <a class="btn btn-primary" data-primary-cta data-mail-cta href={neutral.href}>Apra la bozza email <Icon name="arrow" /></a>
-        <p class="small">Si aprirà la sua app di posta. Può anche copiare il testo e scrivere a <span id="mail-address">{site.email}</span>.</p>
-        <details>
-          <summary>Anteprima dell’email</summary>
-          <textarea readonly id="mail-text" rows="9" aria-label="Testo della richiesta">{neutral.body}</textarea>
-          <div class="copy" hidden>
-            <button type="button" class="btn" data-copy="mail-text">Copia testo</button>
-            <button type="button" class="btn" data-copy="mail-address">Copia indirizzo</button>
-          </div>
-          <p role="status" class="small" id="copy-status"></p>
-        </details>
+        <p class="small">Si aprirà la sua app di posta. Può anche copiare il testo e scrivere a {site.email}.</p>
+        <MailPreview subject={neutral.subject} body={neutral.body} />
       </>
     ) : (
       <>
@@ -68,30 +61,9 @@ const neutral = mailDraft();
   const options = document.querySelectorAll<HTMLInputElement>('.visit-choice input[name="prestazione"]');
   const summary = document.querySelector('[data-visit-summary]');
   const mailCta = document.querySelector<HTMLAnchorElement>('[data-mail-cta]');
-  const draft = document.querySelector<HTMLTextAreaElement>('#mail-text');
+  const draft = document.querySelector('#mail-text');
+  const subject = document.querySelector('#mail-subject');
   const status = document.querySelector('#copy-status');
-  const controls = document.querySelector<HTMLElement>('.visit-choice .copy');
-  if (controls && draft && status) {
-    controls.hidden = false;
-    for (const button of controls.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
-      button.addEventListener('click', async () => {
-        const source = document.getElementById(button.dataset.copy || '');
-        if (!source) return;
-        try {
-          await navigator.clipboard.writeText(source === draft ? draft.value : source.textContent || '');
-          status.textContent = source === draft ? 'Testo copiato.' : 'Indirizzo copiato.';
-        } catch {
-          if (source === draft) {
-            draft.focus();
-            draft.select();
-          } else {
-            window.getSelection()?.selectAllChildren(source);
-          }
-          status.textContent = 'Copia automatica non disponibile. Copi manualmente il testo selezionato.';
-        }
-      });
-    }
-  }
 
   function selectFromLink() {
     // A recognised fragment wins, then a recognised ?servizio=, then the first service
@@ -107,7 +79,9 @@ const neutral = mailDraft();
   function updateSummary(option: HTMLInputElement) {
     if (mailCta && option.dataset.mailHref) {
       mailCta.href = option.dataset.mailHref;
-      if (draft) draft.value = new URL(mailCta.href).searchParams.get('body') || '';
+      const params = new URL(mailCta.href).searchParams;
+      if (draft) draft.textContent = params.get('body') || '';
+      if (subject) subject.textContent = params.get('subject') || '';
       if (status) status.textContent = '';
     }
     if (!summary) return;
@@ -125,6 +99,8 @@ const neutral = mailDraft();
   }
   selectFromLink();
   window.addEventListener('hashchange', selectFromLink);
+  // Only expose the selector once it can update the email.
+  if (mailCta && draft && subject) options[0]?.closest('fieldset')?.removeAttribute('hidden');
 </script>
 
 <style>
@@ -138,9 +114,6 @@ const neutral = mailDraft();
   .next { overflow-wrap: anywhere; }
   [data-visit-summary] { font-weight: var(--fw-semibold); color: var(--brand-dark); margin-block: var(--space-3); }
   .small { color: var(--muted); margin: var(--space-2) 0; }
-  summary { padding-block: var(--space-3); cursor: pointer; color: var(--brand); }
-  textarea { width: 100%; background: var(--wash); padding: var(--space-3); font: inherit; color: var(--text); border: 1px solid var(--line-control); resize: vertical; }
-  .copy { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   @media (width < 34em) {
     label, .arrow-link { font-size: var(--fs-sm); }
   }

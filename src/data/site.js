@@ -57,6 +57,8 @@ export const site = {
   indexable: [undefined, 'main'].includes(globalThis.process?.env?.WORKERS_CI_BRANCH),
 };
 
+export const visitAction = site.onlineBookingPaused ? 'Richieda una visita' : 'Prenoti una visita';
+
 // Site's own booking form (worker/index.js). Production uses Medaid (site.medaidBooking),
 // so this form only appears on branch previews, where BOOKING_MODE in wrangler.jsonc is:
 //   "off"  -> form hidden, contact fallback shown
