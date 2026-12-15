@@ -25,7 +25,7 @@ const mail = site.email ? `mailto:${site.email}?subject=${subject}&body=${body}`
       <div class="sec-body">
         <ul class="rows">
           {certificates.map(item => <li>{item.title}: {item.price}, valido {item.validity}.</li>)}
-          <li>La visita dura circa 10 minuti.</li>
+          <li>La visita dura circa 10 minuti. Per il certificato non agonistico comprende l’elettrocardiogramma a riposo, eseguito in studio.</li>
           <li>Lo studio non rilascia il certificato agonistico.</li>
           <li>{site.availability}</li>
         </ul>

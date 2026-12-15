@@ -86,7 +86,7 @@ export const serviceInfo = [
   {
     id: 'certificato', title: 'Certificato medico per attività sportiva non agonistica', price: `€${site.certificatePrice}`, validity: '12 mesi',
     summary: 'Per lo sport praticato con società e associazioni sportive affiliate al CONI e per le attività parascolastiche.',
-    details: "Necessario per l'attività sportiva non agonistica praticata con società e associazioni sportive affiliate al CONI e per le attività sportive parascolastiche. La visita dura circa 10 minuti e comprende anamnesi, esame obiettivo e misurazione della pressione arteriosa. Il certificato viene rilasciato al termine della visita, se il medico conferma l'idoneità. Il certificato è valido 12 mesi dalla data di rilascio.",
+    details: "Necessario per l'attività sportiva non agonistica praticata con società e associazioni sportive affiliate al CONI e per le attività sportive parascolastiche. La visita dura circa 10 minuti e comprende anamnesi, esame obiettivo, misurazione della pressione arteriosa ed elettrocardiogramma a riposo, eseguito in studio. Il certificato viene rilasciato al termine della visita, se il medico conferma l'idoneità. Il certificato è valido 12 mesi dalla data di rilascio.",
   },
   {
     id: 'ludico', title: 'Certificato medico per attività ludico-motoria', price: `€${site.certificatePrice}`, validity: '12 mesi',
