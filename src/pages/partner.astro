@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
-import { site } from '../data/site.js';
+import { site, serviceInfo } from '../data/site.js';
+const certificates = serviceInfo.filter(item => item.validity);
 const subject = encodeURIComponent('Palestre e aziende · Richiesta appuntamenti');
 const body = encodeURIComponent([
   'Buongiorno, vorrei informazioni sulle visite per i nostri iscritti o dipendenti.',
@@ -18,6 +19,21 @@ const mail = site.email ? `mailto:${site.email}?subject=${subject}&body=${body}`
   <div slot="opening" class="actions">
     <a class="btn btn-primary" href={mail} data-primary-cta>Contatti lo studio</a>
   </div>
+  <section class="sec" aria-labelledby="cert-h">
+    <div class="container">
+      <div class="sec-head"><h2 id="cert-h">Certificati e prezzi</h2></div>
+      <div class="sec-body">
+        <ul class="rows">
+          {certificates.map(item => <li>{item.title}: {item.price}, valido {item.validity}.</li>)}
+          <li>La visita dura circa 10 minuti.</li>
+          <li>Lo studio non rilascia il certificato agonistico.</li>
+          <li>{site.availability}</li>
+        </ul>
+        <a class="arrow-link" href="/servizi/">Servizi e prezzi</a>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" aria-labelledby="chi-h">
     <div class="container">
       <div class="sec-head"><h2 id="chi-h">A chi si rivolge</h2></div>

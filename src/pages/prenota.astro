@@ -21,7 +21,9 @@ const intro = paused
       <p data-visit-summary aria-live="polite" hidden></p>
       <p><strong>{site.venue}</strong><br />{site.address}<br /><a class="arrow-link" href={site.mapsUrl}>Indicazioni stradali</a></p>
       <p>Porti un documento d’identità e la tessera sanitaria. Per i minori è necessaria la presenza di un genitore o tutore.</p>
-      <p class="small">Ha già un appuntamento? Segua le indicazioni ricevute nella conferma.</p>
+      <p class="small">{paused
+        ? 'Lo studio le conferma giorno e ora rispondendo alla sua email.'
+        : 'Ha già un appuntamento? Segua le indicazioni ricevute nella conferma.'}</p>
     </aside>
   </div>
 
@@ -43,7 +45,9 @@ const intro = paused
     <div class="container">
       <div class="sec-head"><h2 id="disdire-h">Disdire o spostare un appuntamento</h2></div>
       <div class="sec-body">
-        <p>Segua le indicazioni nell'email di conferma{wa ? ' oppure ci scriva su WhatsApp' : ''}, possibilmente almeno 24 ore prima.</p>
+        <p>{paused
+          ? 'Risponda all’email con cui lo studio le ha confermato l’appuntamento'
+          : 'Segua le indicazioni nell’email di conferma'}{wa ? ' oppure ci scriva su WhatsApp' : ''}, possibilmente almeno 24 ore prima.</p>
       </div>
     </div>
   </section>
