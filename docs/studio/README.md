@@ -2,6 +2,14 @@
 
 For review by Cristian. This study covers the patient journey from choosing a service to requesting a Friday appointment. The current website and booking system stay in place until the design is approved.
 
+## Targa
+
+[Open the interactive study](concept.html). Choose any service, change the selection, then expand “Anteprima dell’email”. The prototype uses static example copy, sends nothing and disables external links. Only Home and the request screen are represented.
+
+Borrow the proportions of a Milanese door plaque for the €50 summary. Carry the navy ink through the name, headlines and fine rules. Use warm paper, a restrained brass accent, serif titles and sans-serif controls. These palette and type changes need design approval. Keep the runner out of the opening. Any future photograph should help patients recognise the actual entrance, with permission.
+
+The prototype moves the email action to 645 px on a 390 × 844 phone, including the demo notice. The first screen shows location, hours and price. Keep the printed price list and draft preview. Omit calendar slots, personal-data fields and animated ECG decoration. In production, reuse the existing email drafts and keep the service data in one place. The complete website still needs navigation to Partner and Contatti, full legal information and working external links.
+
 ## What the current site makes hard
 
 Review of the local production build at `084148f` in Chromium, at 320, 390, 820 and 1440 CSS pixels. Measurements below are the vertical position of the top edge of each element from the start of the page, at default text size. These describe the layout. No patient analytics or user testing were available.

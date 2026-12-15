@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Prevenzione e Salute · proposta</title>
+<meta name="description" content="Proposta visiva: Home e Prenota per lo studio medico Prevenzione e Salute, Viale Abruzzi 66, Milano.">
+<style>
+/* ------------------------------------------------------------------
+   "Targa" — art direction proposal
+   Inspired by Milanese studio signage, a printed listino and an email draft.
+   ------------------------------------------------------------------ */
+:root{
+  --paper:#f5f1e8;      /* carta: warm, not clinical white */
+  --paper-2:#ece6d8;    /* fold / pressed areas */
+  --card:#fbf9f4;       /* the request "pad" */
+  --ink:#15304d;        /* inchiostro blu: continuity with today's brand blue */
+  --ink-2:#3c5168;      /* secondary text: 7.4:1 on paper */
+  --ink-3:#5c6c7c;      /* meta text: 4.9:1 on paper */
+  --rule:#cdc4b2;       /* hairlines */
+  --rule-strong:#15304d;
+  --ottone:#d79a2b;     /* brass/ochre: primary action + price only */
+  --ottone-dark:#b97f17;
+  --trace:#b8452f;      /* ECG red, used only for the trace */
+  --focus:#15304d;
+
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Source Serif 4","Source Serif Pro",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --gutter:20px;
+  --max:1180px;
+  --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-body:1.0625rem;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (min-width:52em){ :root{ --gutter:40px; } }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  /* a barely-there paper grain, generated, no file */
+  background-image:radial-gradient(rgba(21,48,77,.035) 1px,transparent 1px);background-size:3px 3px}
+a{color:inherit}
+:where(a,button,input,label,summary):focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:50;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.proposal{font:600 .6875rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-align:center;background:var(--ink);color:#e9dfc9;padding:9px 12px}
+
+/* ---------- Masthead ---------- */
+.mast{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.mark{display:flex;align-items:baseline;gap:10px;text-decoration:none;min-height:44px;align-items:center}
+.mark svg{flex:none}
+.mark b{font:600 1.125rem/1 var(--serif);letter-spacing:-.005em}
+.mark i{display:none;font:400 var(--fs-xs)/1 var(--sans);color:var(--ink-3);font-style:normal;border-left:1px solid var(--rule);padding-left:10px}
+@media (min-width:40em){.mark i{display:inline}}
+.mast nav{display:flex;align-items:center;gap:6px}
+.mast nav a.txt{display:none;font-size:var(--fs-sm);text-decoration:none;padding:10px 12px;color:var(--ink-2)}
+.mast nav a.txt:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media (min-width:52em){.mast nav a.txt{display:inline-block}}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 22px;border:0;border-radius:2px;
+  font:650 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;background:var(--ottone);color:var(--ink);
+  box-shadow:inset 0 -3px 0 var(--ottone-dark);transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:#e3a83a}
+.btn:active{transform:translateY(1px)}
+.btn svg{transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn.small{min-height:44px;padding:0 16px;font-size:var(--fs-sm)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink);}
+.btn.ghost:hover{background:var(--paper-2)}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;color:var(--ink)}
+.link:hover{text-decoration-thickness:2px}
+
+/* ---------- Views ---------- */
+.view{display:none}
+.view.on{display:block}
+
+/* ---------- HERO ---------- */
+.hero{padding:40px 0 0}
+.hero-grid{display:grid;gap:36px}
+.kick{font:500 var(--fs-sm)/1.4 var(--sans);color:var(--ink-2);margin:0 0 18px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.kick span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--ottone);margin-right:14px;vertical-align:middle;transform:translateY(-2px)}
+h1{font:400 clamp(2.5rem,9.4vw,5.6rem)/.98 var(--serif);letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--ink-2)}
+.lead{font:400 1.1875rem/1.55 var(--serif);color:var(--ink-2);max-width:34ch;margin:22px 0 0}
+
+/* The door plate: the facts that decide a visit, set like engraved brass */
+.targa{position:relative;align-self:start;background:linear-gradient(160deg,#e8c77d 0%,#d9a446 38%,#c68d2c 62%,#dcb062 100%);color:#2a1e08;
+  padding:22px 22px 20px;border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -1px 0 rgba(0,0,0,.18) inset,0 18px 30px -18px rgba(70,45,5,.55)}
+.targa::before,.targa::after{content:"";position:absolute;top:12px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4dfac,#8a6118 70%)}
+.targa::before{left:12px}.targa::after{right:12px}
+.targa .t-name{font:600 .75rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-align:center;margin:0 0 14px;opacity:.85}
+.targa .t-price{display:flex;align-items:baseline;justify-content:center;gap:6px;font:400 clamp(4.25rem,18vw,6.25rem)/.9 var(--serif);letter-spacing:-.04em;margin:0;text-shadow:0 1px 0 rgba(255,240,200,.55)}
+.targa .t-price small{font:500 1.25rem/1 var(--serif);letter-spacing:0}
+.targa .t-what{text-align:center;font:italic 400 1rem/1.35 var(--serif);margin:8px 0 16px}
+.targa dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid rgba(42,30,8,.35)}
+.targa dl div{padding:10px 4px 0;text-align:center}
+.targa dl div+div{border-left:1px solid rgba(42,30,8,.25)}
+.targa dt{font:600 .6875rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.targa dd{margin:4px 0 0;font:600 1.0625rem/1.2 var(--serif)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:28px}
+
+@media (min-width:52em){
+  .hero{padding-top:72px}
+  .hero-grid{grid-template-columns:1fr 340px;gap:64px;align-items:end}
+  .targa{transform:rotate(.6deg)}
+}
+
+/* ---------- Section frame: rule + numbered margin label, not cards ---------- */
+.sec{padding:56px 0 8px}
+.sec-grid{display:grid;gap:20px}
+.sec-label{font:600 var(--fs-xs)/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:12px;align-items:baseline;border-top:1.5px solid var(--rule-strong);padding-top:12px;margin:0}
+.sec-label b{font:400 1rem/1 var(--serif);letter-spacing:0;color:var(--ink);font-style:italic}
+h2{font:400 clamp(1.75rem,5vw,2.6rem)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--ink-2);margin:0 0 24px;max-width:56ch}
+@media (min-width:52em){
+  .sec{padding-top:88px}
+  .sec-grid{grid-template-columns:220px 1fr;gap:48px}
+}
+
+/* ---------- Listino: a printed price list with leaders ---------- */
+.listino{list-style:none;margin:0;padding:0}
+.listino li{border-bottom:1px solid var(--rule)}
+.listino a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0;text-decoration:none;align-items:baseline}
+.listino .nm{font:400 1.375rem/1.25 var(--serif);display:flex;align-items:baseline;gap:10px;min-width:0}
+.listino .nm::after{content:"";flex:1;border-bottom:1.5px dotted var(--ink-3);transform:translateY(-5px);min-width:16px}
+.listino .pr{font:400 1.75rem/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.listino .pr.q{font:italic 400 1.0625rem/1.2 var(--serif);color:var(--ink-2)}
+.listino .ds{grid-column:1/-1;color:var(--ink-2);font-size:var(--fs-sm);max-width:62ch}
+.listino .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--fs-xs);color:var(--ink-3);font-weight:600;letter-spacing:.02em}
+.listino .meta .go{margin-left:auto;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.listino a:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.listino a:hover .go svg{transform:translateX(3px)}
+.listino .go svg{transition:transform .2s var(--ease)}
+.note{margin:18px 0 0;font-size:var(--fs-sm);color:var(--ink-2)}
+.note a{font-weight:600}
+
+/* ---------- Venerdì: the hours as a day ---------- */
+.day{margin:8px 0 0}
+.day-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.day-head p{margin:0}
+.day-head .big{font:400 clamp(1.6rem,4.6vw,2.2rem)/1.1 var(--serif)}
+.day-head .big i{color:var(--ink-2)}
+.day-bar{position:relative;height:56px;margin:22px 0 8px;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.day-bar::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--rule)}
+.slot{position:absolute;top:10px;bottom:10px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font:600 var(--fs-xs)/1 var(--sans);letter-spacing:.03em;border-radius:1px}
+.slot.am{left:10%;width:30%}   /* 09→19 scale: 10:00–13:00 */
+.slot.pm{left:50%;width:45%}   /* 14:00–18:30 */
+.gap{position:absolute;top:0;bottom:0;left:40%;width:10%;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(21,48,77,.13) 5px 6px)}
+.ticks{display:flex;justify-content:space-between;font:500 var(--fs-xs)/1 var(--sans);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ticks span:nth-child(even){visibility:hidden}
+@media (min-width:40em){.ticks span:nth-child(even){visibility:visible}}
+.first{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;margin-top:28px;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cal{width:64px;text-align:center;border:1.5px solid var(--ink);border-radius:2px;background:var(--card);grid-row:span 2}
+.cal b{display:block;background:var(--ink);color:var(--paper);font:600 .6875rem/1 var(--sans);letter-spacing:.14em;padding:5px 0;text-transform:uppercase}
+.cal span{display:block;font:400 2rem/1.25 var(--serif)}
+.first p{margin:0}
+.first .t{font:400 1.25rem/1.25 var(--serif)}
+.first .s{font-size:var(--fs-sm);color:var(--ink-2)}
+
+/* ---------- Come funziona: a ruled sequence ---------- */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);font:italic 400 1.75rem/1 var(--serif);color:var(--ottone-dark)}
+.steps strong{display:block;font:600 1rem/1.35 var(--sans)}
+.steps span{color:var(--ink-2);font-size:var(--fs-sm)}
+@media (min-width:62em){
+  .steps{grid-template-columns:repeat(4,1fr);gap:0 28px}
+  .steps li{grid-template-columns:1fr;border-bottom:0;border-top:1px solid var(--rule);padding:18px 0 0}
+}
+
+/* ---------- Dove ---------- */
+.dove{display:grid;gap:28px}
+.plate{background:#fdfcf8;border:1px solid #bdb6a6;box-shadow:0 2px 0 #d9d2c2;padding:20px 22px;max-width:420px;text-align:center}
+.plate small{display:block;font:600 .6875rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.plate p{margin:0;font:400 clamp(1.9rem,7vw,2.6rem)/1.05 var(--serif);letter-spacing:-.01em}
+.plate .n{font-variant-numeric:lining-nums}
+.addr{margin:0;display:grid;gap:12px}
+.addr div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.addr dt{font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.addr dd{margin:0}
+@media (min-width:52em){.dove{grid-template-columns:auto 1fr;gap:48px;align-items:start}}
+
+/* ---------- Closing request band ---------- */
+.ask{margin:88px 0 0;background:var(--ink);color:var(--paper);padding:56px 0}
+.ask .wrap{display:grid;gap:22px}
+.ask h2{color:var(--paper)}
+.ask p{color:#cdd6df;margin:0;max-width:52ch}
+.ask .mail{font:italic 400 1.125rem/1.3 var(--serif);color:#e9dfc9}
+@media (min-width:52em){.ask .wrap{grid-template-columns:1.2fr auto;align-items:end;column-gap:64px}}
+
+/* ---------- Footer ---------- */
+footer{background:#0f243a;color:#b8c4cf;font-size:var(--fs-xs);padding:32px 0 calc(32px + var(--mbar,0px))}
+footer .wrap{display:grid;gap:14px}
+footer b{color:#e9dfc9;font:600 1rem/1.2 var(--serif)}
+footer p{margin:0}
+footer a{color:#e9dfc9}
+@media (min-width:52em){footer .wrap{grid-template-columns:1fr auto;align-items:end}}
+
+/* ---------- Mobile action bar (Home only) ---------- */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1.5px solid var(--ink);transition:transform .25s var(--ease)}
+.mbar p{margin:0;flex:1;line-height:1.25}
+.mbar b{font:400 1.375rem/1 var(--serif)}
+.mbar span{display:block;font-size:var(--fs-xs);color:var(--ink-2)}
+.mbar.away{transform:translateY(110%)}
+@media (min-width:52em){.mbar{display:none}}
+body:has(#home.on){--mbar:72px}
+body:has(#prenota.on) .mbar{display:none}
+
+/* =================================================================
+   PRENOTA (sample view)
+   ================================================================= */
+.pz{padding:28px 0 72px}
+.crumb{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:var(--fs-sm);font-weight:600;text-decoration:none;color:var(--ink-2);background:none;border:0;padding:0;cursor:pointer}
+.crumb:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.pz h1{font-size:clamp(2.25rem,7.5vw,4rem);margin-top:10px}
+.pz .lead{max-width:44ch}
+.pz-grid{display:grid;gap:40px;margin-top:36px}
+@media (min-width:60em){.pz-grid{grid-template-columns:minmax(0,1fr) 400px;gap:64px;align-items:start}}
+
+fieldset{border:0;margin:0 0 32px;padding:0;min-width:0}
+legend{display:flex;gap:12px;align-items:baseline;width:100%;padding:0 0 10px;margin:0 0 4px;border-bottom:1.5px solid var(--ink);font:400 1.375rem/1.2 var(--serif)}
+legend i{font:italic 400 1.0625rem/1 var(--serif);color:var(--ottone-dark)}
+.opt{display:grid;grid-template-columns:22px 1fr auto;gap:4px 14px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--rule);cursor:pointer;transition:background-color .15s}
+.opt:hover{background:rgba(21,48,77,.035)}
+.opt input{accent-color:var(--ink);width:18px;height:18px;margin:0;transform:translateY(3px)}
+.opt .o-n{font:600 1rem/1.35 var(--sans)}
+.opt .o-p{font:400 1.375rem/1 var(--serif);white-space:nowrap}
+.opt .o-p.q{font:italic 400 1rem/1.2 var(--serif);color:var(--ink-2)}
+.opt .o-d{grid-column:2/-1;font-size:var(--fs-sm);color:var(--ink-2)}
+.opt:has(:checked){background:var(--card);box-shadow:inset 3px 0 0 var(--ottone)}
+
+.hint{font-size:var(--fs-xs);color:var(--ink-3);margin:10px 0 0}
+
+/* The request "pad": a live preview of the email the patient will send */
+.pad{position:relative;background:var(--card);border:1px solid var(--rule);box-shadow:0 24px 40px -28px rgba(21,48,77,.45);padding:22px 22px 24px}
+.pad::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px;background:radial-gradient(circle at 6px 6px,transparent 3px,var(--card) 3.5px) 0 0/12px 12px repeat-x}
+@media (min-width:60em){.pad{position:sticky;top:92px}}
+.pad-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+.pad-head b{font:600 .75rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.pad-head span{font:italic 400 .9375rem/1 var(--serif);color:var(--ink-2)}
+.mailrow{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:var(--fs-sm);padding:6px 0;border-bottom:1px dashed var(--rule)}
+.mailrow dt{color:var(--ink-3);font-weight:600}
+.mailrow dd{margin:0;overflow-wrap:anywhere}
+.letter{font:400 1.0625rem/1.55 var(--serif);margin:16px 0 18px;white-space:pre-line;min-height:9em}
+.letter mark{background:linear-gradient(transparent 60%,rgba(215,154,43,.38) 60%);color:inherit;padding:0 1px}
+.letter .blank{color:var(--ink-3);font-style:italic}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);padding-top:12px;margin-bottom:18px}
+.total span{font-size:var(--fs-sm);color:var(--ink-2)}
+.total b{font:400 2rem/1 var(--serif)}
+.pad .btn{width:100%;justify-content:space-between}
+.warn{margin:14px 0 0;font-size:var(--fs-xs);color:var(--ink-2);line-height:1.5}
+.warn strong{color:var(--ink)}
+
+.bring{margin-top:8px;display:grid;gap:0}
+.bring p{margin:0;padding:12px 0;border-bottom:1px solid var(--rule);font-size:var(--fs-sm);display:grid;grid-template-columns:110px 1fr;gap:12px}
+.bring p b{font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+
+.toast:empty,.toast:not(.show){visibility:hidden}.toast{width:90%;position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--paper);padding:14px 18px;max-width:min(92vw,440px);font-size:var(--fs-sm);box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:60;transition:transform .3s var(--ease)}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- Transition (View Transitions API, with a CSS fallback) ---------- */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:var(--ease)}
+.vt-trace{view-transition-name:trace}
+.vt-price{view-transition-name:price}
+.vt-title{view-transition-name:title}
+::view-transition-group(trace),::view-transition-group(price),::view-transition-group(title){animation-duration:.55s;animation-timing-function:var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+.fade-in{animation:fadeup .45s var(--ease) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade-in{animation:none}}
+
+.mast .btn,body:has(#prenota.on) .mast .btn,.trace,.opt .o-d{display:none}
+.hours{font:600 1rem/1.5 var(--sans);margin:24px 0 0}
+.lead{margin-top:12px}
+.targa{background:#edd39b;transform:none;box-shadow:none;border:1px solid #aa8040;outline:1px solid #ad8a4c;outline-offset:-7px}
+.targa::before,.targa::after{display:none}
+.hero{padding-bottom:12px}
+.hero-grid{align-items:center}
+.targa{align-self:center}
+.addr{font-size:.92rem;overflow-wrap:anywhere}
+details{margin-top:12px;border-block:1px solid var(--rule)}
+summary{cursor:pointer;line-height:44px}
+.total b{white-space:nowrap;font-size:1.55rem}
+.total{border:0;gap:12px}
+.pz-grid>*{min-width:0}
+.mbar.away{visibility:hidden}
+section{scroll-margin-top:70px}
+@media(max-width:59.99em){
+.pz{padding-top:10px}.pz .lead{font:1rem/1.4 var(--sans)}.pz-grid{margin-top:18px;gap:24px}
+.pad{padding:14px}.pad-head{display:none}.total{padding:0;margin-bottom:12px}
+.opt{padding:10px 6px;gap:8px;align-items:center;min-height:48px}.opt input{transform:none}
+.pz h1{font-size:2rem}.pz .trace{display:none}
+}
+@media(max-width:51.99em){
+.mast nav .txt:first-child{display:flex;align-items:center;min-height:44px;padding:0}
+.mark i{display:none}.mast .wrap{gap:8px}
+.hero{padding:24px 0 4px}.hero-grid{gap:22px}.hero-cta{margin-top:16px}
+.hours{margin-top:16px;font-size:.95rem}.lead{font-size:1.08rem;line-height:1.4}
+.targa{padding:20px}.targa .t-name{display:none}.targa .t-price{font-size:3.5rem}.targa .t-what{margin:6px 0 10px}.targa dd{font-size:.97rem}
+.hero-cta .btn{width:100%}.hero-cta .link{display:none}
+.kick{gap:4px 8px;font-size:.83rem}.kick span+span::before{margin-right:8px}
+}
+@media(max-width:23em){.mast nav .txt:first-child{display:none}.opt .o-n{font-size:.92rem}.kick span:last-child{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="proposal" role="note">Proposta visiva · nessun invio reale</div>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="#" data-go="home" aria-label="Prevenzione e Salute, home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#15304d"/><path d="M4 17h6l3-7 4 13 3-8 2 2h6" fill="none" stroke="#e3a83a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Prevenzione e Salute</b><i>Studio medico · Milano</i>
+    </a>
+    <nav aria-label="Principale">
+      <a class="txt" href="#listino" data-go="home">Servizi e prezzi</a>
+      <a class="txt" href="#dove" data-go="home">Dove</a>
+      <a class="btn small ghost" href="#prenota" data-go="prenota" data-service="certificato">Richieda<span class="sr"> un appuntamento</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- =========================== HOME =========================== -->
+<div class="view on" id="home">
+  <section class="hero" aria-labelledby="h-home">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kick"><span>Viale Abruzzi 66</span><span>La Studioteca</span><span>Milano</span></p>
+          <h1 id="h-home" class="vt-title">Certificato medico sportivo <em>non agonistico.</em></h1>
+          <p class="hours">Venerdì &nbsp; 10:00–13:00 &nbsp; e &nbsp; 14:00–18:30</p>
+          <p class="lead">Su appuntamento dall’8 gennaio 2027. Il certificato viene rilasciato al termine della visita se il medico conferma l’idoneità.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#prenota" data-go="prenota" data-service="certificato" data-primary>Richieda un appuntamento
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link" href="#listino" data-go="home">Tutti i servizi</a>
+          </div>
+        </div>
+
+        <aside class="targa vt-price" aria-label="Prezzo e caratteristiche del certificato">
+          <p class="t-name">Prevenzione e Salute</p>
+          <p class="t-price"><small>€</small>50</p>
+          <p class="t-what">certificato non agonistico,<br>ECG a riposo in studio</p>
+          <dl>
+            <div><dt>Visita</dt><dd>circa 10 min</dd></div>
+            <div><dt>Validità</dt><dd>12 mesi</dd></div>
+            <div><dt>Giorno</dt><dd>Venerdì</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- Listino -->
+  <section class="sec" id="listino" aria-labelledby="h-listino">
+    <div class="wrap sec-grid">
+      <p class="sec-label"><b>i.</b> Listino</p>
+      <div>
+        <h2 id="h-listino">Servizi e prezzi</h2>
+        <ul class="listino">
+          <li><a href="#prenota" data-go="prenota" data-service="certificato">
+            <span class="nm">Certificato sportivo non agonistico</span><span class="pr">€50</span>
+            <span class="ds">Per lo sport praticato con società e associazioni affiliate al CONI e per le attività parascolastiche. Comprende anamnesi, esame obiettivo, pressione arteriosa ed ECG a riposo.</span>
+            <span class="meta"><span>circa 10 min</span><span>valido 12 mesi</span><span class="go">Richieda <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span>
+          </a></li>
+          <li><a href="#prenota" data-go="prenota" data-service="ludico">
+            <span class="nm">Certificato ludico-motorio</span><span class="pr">€50</span>
+            <span class="ds">Per attività fisica amatoriale e ricreativa, in palestra o nei corsi fitness, quando la struttura lo richiede.</span>
+            <span class="meta"><span>circa 10 min</span><span>valido 12 mesi</span><span class="go">Richieda <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span>
+          </a></li>
+          <li><a href="#prenota" data-go="prenota" data-service="specialistica">
+            <span class="nm">Visite specialistiche</span><span class="pr q">su richiesta</span>
+            <span class="ds">Visite con medici specialisti presso lo studio. Per informazioni scriva allo studio.</span>
+            <span class="meta"><span class="go">Scriva allo studio <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span>
+          </a></li>
+        </ul>
+        <p class="note">Lo studio non rilascia certificati agonistici. <a href="#" data-inert>Quale certificato serve?</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Venerdì -->
+  <section class="sec" id="orari" aria-labelledby="h-orari">
+    <div class="wrap sec-grid">
+      <p class="sec-label"><b>ii.</b> Orari</p>
+      <div>
+        <h2 id="h-orari">Si riceve il venerdì, su appuntamento</h2>
+        <div class="day">
+          <div class="day-head">
+            <p class="big">10:00–13:00 <i>e</i> 14:00–18:30</p>
+          </div>
+          <div class="day-bar" role="img" aria-label="Venerdì: mattina dalle 10 alle 13, pausa, pomeriggio dalle 14 alle 18 e 30">
+            <span class="slot am" aria-hidden="true">mattina</span>
+            <span class="gap" aria-hidden="true"></span>
+            <span class="slot pm" aria-hidden="true">pomeriggio</span>
+          </div>
+          <div class="ticks" aria-hidden="true"><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span></div>
+          <div class="first">
+            <div class="cal" aria-hidden="true"><b>Gen</b><span>8</span></div>
+            <p class="t">Prima giornata di visite: <time datetime="2027-01-08">venerdì 8 gennaio 2027</time></p>
+            <p class="s">Può già scrivere allo studio per chiedere disponibilità.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Come funziona -->
+  <section class="sec" id="come" aria-labelledby="h-come">
+    <div class="wrap sec-grid">
+      <p class="sec-label"><b>iii.</b> Come funziona</p>
+      <div>
+        <h2 id="h-come">Dalla richiesta alla visita</h2>
+        <ol class="steps">
+          <li><div><strong>Scriva allo studio</strong><span>Indichi il venerdì e la fascia oraria che preferisce.</span></div></li>
+          <li><div><strong>Attenda la conferma</strong><span>L’appuntamento è fissato quando lo studio le risponde con giorno e ora.</span></div></li>
+          <li><div><strong>Porti i documenti</strong><span>Documento d’identità e tessera sanitaria. Per i minori serve un genitore o tutore.</span></div></li>
+          <li><div><strong>Circa 10 minuti</strong><span>Il certificato viene rilasciato al termine, se il medico conferma l’idoneità.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dove -->
+  <section class="sec" id="dove" aria-labelledby="h-dove">
+    <div class="wrap sec-grid">
+      <p class="sec-label"><b>iv.</b> Dove</p>
+      <div>
+        <h2 id="h-dove" class="sr">Dove</h2>
+        <div class="dove">
+          <div class="plate" aria-hidden="true"><small>Milano</small><p>Viale Abruzzi <span class="n">66</span></p></div>
+          <dl class="addr">
+            <div><dt>Indirizzo</dt><dd>Viale Abruzzi 66, Milano</dd></div>
+            <div><dt>Presso</dt><dd>La Studioteca</dd></div>
+            <div><dt>Quando</dt><dd>Venerdì su appuntamento, 10:00–13:00 e 14:00–18:30</dd></div>
+            <div><dt>Mappa</dt><dd><a class="link" href="#" data-inert>Indicazioni su Google Maps</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing band -->
+  <section class="ask" aria-labelledby="h-ask">
+    <div class="wrap">
+      <div>
+        <h2 id="h-ask">Richieda un appuntamento</h2>
+        <p>Indichi nell’email il venerdì e la fascia oraria che preferisce. Attenda la conferma dello studio.</p>
+        <p class="mail" style="margin-top:14px">info@prevenzioneesalute.it</p>
+      </div>
+      <a class="btn" href="#prenota" data-go="prenota" data-service="certificato">Prepari la richiesta
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+</div>
+
+<!-- =========================== PRENOTA =========================== -->
+<div class="view" id="prenota">
+  <section class="pz" aria-labelledby="h-pz">
+    <div class="wrap">
+      <button class="crumb" type="button" data-go="home">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Torna alla home</button>
+      <h1 id="h-pz" class="vt-title">Richieda un <em>appuntamento</em></h1>
+      <p class="lead">Completi l’email indicando il venerdì che preferisce, dall’8 gennaio 2027. La Studioteca, Viale Abruzzi 66, Milano.<br><b>10:00–13:00 e 14:00–18:30</b></p>
+
+
+
+      <div class="pz-grid">
+        <form id="req" novalidate>
+          <fieldset>
+            <legend>Visita richiesta</legend>
+            <label class="opt"><input type="radio" name="svc" value="certificato" checked>
+              <span class="o-n">Certificato sportivo non agonistico</span><span class="o-p">€50</span>
+              <span class="o-d">Società affiliate al CONI e attività parascolastiche. ECG a riposo in studio.</span></label>
+            <label class="opt"><input type="radio" name="svc" value="ludico">
+              <span class="o-n">Certificato ludico-motorio</span><span class="o-p">€50</span>
+              <span class="o-d">Palestra e corsi fitness, quando la struttura lo richiede.</span></label>
+            <label class="opt"><input type="radio" name="svc" value="specialistica">
+              <span class="o-n">Visita specialistica</span><span class="o-p q">su richiesta</span>
+              <span class="o-d">Lo studio le risponde con le informazioni.</span></label>
+          </fieldset>
+
+        </form>
+
+        <aside class="pad vt-price" aria-labelledby="pad-h">
+          <div class="pad-head"><b id="pad-h">La sua richiesta</b></div>
+          <div class="total"><span id="tot-l"></span><b id="tot"></b></div>
+          <a class="btn" href="#" id="send">Apra l’email nella sua app
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="warn"><strong>L’appuntamento è fissato solo quando lo studio le risponde</strong> confermando giorno e ora. Attenda la conferma prima di presentarsi.</p>
+          <p class="hint">Eviti di inviare dati sanitari. In questa demo non viene inviata alcuna email.</p>
+          <details><summary>Anteprima dell’email</summary>
+          <p class="hint" id="subj"></p><p class="letter" id="letter"></p></details>
+          <p class="addr">info@prevenzioneesalute.it</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b>Prevenzione e Salute</b></p>
+      <p>Studio medico presso La Studioteca, Viale Abruzzi 66, Milano</p>
+      <p>Prevenzione e Salute S.r.l.s. · Sede legale Via Delio Tessa 1, 20121 Milano · P.IVA 14915220967 · REA MI-2814915</p>
+      <p>PEC prevenzioneesalutesrls@tutelapec.it</p>
+    </div>
+    <p><a href="#" data-inert>Privacy</a> · <a href="#" data-inert>Note legali</a></p>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Azione rapida">
+  <p><b>€50</b><span>Certificato non agonistico · venerdì</span></p>
+  <a class="btn small" href="#prenota" data-go="prenota" data-service="certificato">Richieda</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const SERVICES = {
+    certificato:  { short:'Certificato non agonistico', label:'Certificato medico per attività sportiva non agonistica', price:'€50', note:'circa 10 min' },
+    ludico:       { short:'Certificato ludico-motorio', label:'Certificato medico per attività ludico-motoria', price:'€50', note:'circa 10 min' },
+    specialistica:{ short:'Visita specialistica', label:'Visita medica specialistica', price:'su richiesta', note:'' }
+  };
+  const form = document.getElementById('req');
+  const letter = document.getElementById('letter');
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render() {
+    const f = new FormData(form);
+    const s = SERVICES[f.get('svc')];
+    document.getElementById('subj').textContent = `Richiesta appuntamento – ${s.short}`;
+    document.getElementById('tot').textContent = s.price;
+    document.getElementById('tot-l').textContent = s.note ? `${s.short} · ${s.note}` : s.short;
+    letter.innerHTML =
+`Buongiorno, vorrei un appuntamento presso La Studioteca per: <mark>${esc(s.label)}</mark>.
+
+Venerdì preferito (dall’8 gennaio 2027): ____
+Fascia oraria (mattina o pomeriggio): ____
+Nome e cognome: ____
+Telefono: ____
+
+Grazie.`;
+  }
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  render();
+
+  // Proposal only: never opens a mail client or sends anything.
+  const toast = document.getElementById('toast');
+  let tt;
+  function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 3200); }
+  document.getElementById('send').addEventListener('click', e => { e.preventDefault(); say('Proposta: qui si aprirebbe l’app di posta con questo testo. Nulla viene inviato.'); });
+  document.querySelectorAll('[data-inert]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); say('Proposta: link esterno disattivato.'); }));
+
+  // ---- Navigation between the two views, with a shared-element transition ----
+  const views = { home: document.getElementById('home'), prenota: document.getElementById('prenota') };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(name, opts = {}) {
+    const apply = () => {
+      for (const [k, el] of Object.entries(views)) el.classList.toggle('on', k === name);
+      if (opts.service) { const r = form.querySelector(`input[name=svc][value="${opts.service}"]`); if (r) { r.checked = true; render(); } }
+      if (opts.anchor) { const t = document.getElementById(opts.anchor); if (t) t.scrollIntoView(); }
+      else window.scrollTo({top:0,behavior:'instant'});
+      if (!document.startViewTransition || reduce) views[name].classList.add('fade-in');
+      document.title = name === 'prenota' ? 'Richieda un appuntamento · Prevenzione e Salute' : 'Prevenzione e Salute · proposta';
+      const h = views[name].querySelector('h1'); if (h) { h.setAttribute('tabindex','-1'); h.focus({ preventScroll:true }); }
+    };
+    views.home.classList.remove('fade-in'); views.prenota.classList.remove('fade-in');
+    if (document.startViewTransition && !reduce) document.startViewTransition(apply); else apply();
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-go]');
+    if (!a) return;
+    e.preventDefault();
+    const name = a.dataset.go;
+    const href = a.getAttribute('href') || '';
+    const anchor = name === 'home' && href.startsWith('#') && href.length > 1 ? href.slice(1) : null;
+    const cur = views.prenota.classList.contains('on') ? 'prenota' : 'home';
+    if (cur === name && anchor) { document.getElementById(anchor)?.scrollIntoView(); return; }
+    try { history.pushState({ v: name }, '', name === 'prenota' ? '#prenota' : (anchor ? '#' + anchor : '#')); } catch {}
+    show(name, { service: a.dataset.service, anchor });
+  });
+  addEventListener('popstate', () => show(location.hash === '#prenota' ? 'prenota' : 'home'));
+  if (location.hash === '#prenota') show('prenota');
+
+  // Mobile bar steps aside while the hero's own button is visible (one primary per view)
+  const bar = document.getElementById('mbar'), cta = document.querySelector('[data-primary]');
+  if ('IntersectionObserver' in window && cta) new IntersectionObserver(([en]) => bar.classList.toggle('away', en.intersectionRatio >= .6), { threshold: .6 }).observe(cta);
+})();
+</script>
+</body>
+</html>
