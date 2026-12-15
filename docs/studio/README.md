@@ -1,6 +1,6 @@
 # Prevenzione e Salute · Sports certificates in Milan
 
-[Open the new concept](concept.html). The illustration lives alongside the HTML in `nuoto.webp`. This is a local design study. The website and its booking system are unchanged.
+[Open the new concept](concept.html). Use the navigation to compare Home, Visite e prezzi and Palestre e aziende. Keep the WebP files beside the HTML. This is a local design study. The website and its booking system are unchanged.
 
 ## Direction
 
@@ -10,9 +10,23 @@ The opening answers the most common request directly. It shows the €50 non-com
 
 The original three-row form and brass plaque studies are retired. The earlier reviews agreed on keeping timing and price visible and showing the patient the email draft. The new design separates those tasks so that a first-time visitor can read the offer before interacting with a form.
 
+## Illustration placements
+
+Use one lead image and a smaller illustration where it helps the reader recognise a situation. Keep the email request and contact details free of artwork. Images use empty alt text because the surrounding copy conveys all the information. Each new print has 600 and 1200 px WebP versions. The existing swimmer stays on Home.
+
+| View | Lead | Supporting scene |
+| --- | --- | --- |
+| Home | Swimming | Minibasket beside the parent and guardian FAQ |
+| Visite e prezzi | Tennis beside the question of which certificate to request | Pilates beside the reminder to check the course requirements |
+| Palestre e aziende | Weight training for gyms | Volleyball beside team enquiries |
+
+### Editorial references
+
+These are examples of programme requirements, with no implied partnership or blanket rule for a sport. [CUS Bicocca tennis](https://sport.cusunimib.it/attivita/adulti-bisettimanale) and [Pilates](https://sport.cusunimib.it/attivita/corso-di-pilates-base) list the non-competitive certificate. [AICS Sporting](https://asdaicssporting.net/) gives enrolment requirements for its youth courses. [Ascoli ASD](https://www.ascoliasd.it/f-a-q/) distinguishes volleyball training from competitions. [Sporting Club Milano 2](https://www.sportingclubmilano2.it/images/pdf/palestra/salafitness.pdf) documents its fitness room rules.
+
 ## Prototype boundaries
 
-The dialog demonstrates preselection, switching visits, copying a draft and copying the address. It uses JavaScript and sends nothing. The full site should keep the existing `/prenota/` destination and a neutral no-script email fallback. Use `src/data/site.js` for hours and the launch date, including the text in VisitChoice and Contatti. The prototype uses static copy. The full navigation, legal footer, Partner and secondary pages remain production work.
+The dialog demonstrates preselection, switching visits, copying a draft and copying the address. It uses JavaScript and sends nothing. The full site should keep the existing `/prenota/` destination and a neutral no-script email fallback. Use `src/data/site.js` for hours and the launch date, including the text in VisitChoice and Contatti. The prototype uses static copy. The navigation switches between three studies. Full production routes, group email and legal footer remain separate work.
 
 Checked in local Chromium at eight widths from 320 to 1440 px, including doubled root text. At 390 × 844 the main action, address and Friday hours fit on the first screen. Tested the three service paths, dialog dismissal, changed selection, fragment priority and simulated clipboard handling at four widths. No real email, device or patient testing.
 
