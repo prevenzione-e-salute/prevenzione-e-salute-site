@@ -2,6 +2,10 @@
 
 Cristian has confirmed the original Azzurro clinico palette. The proposal changes the structure, hierarchy and route to an appointment. Production stays untouched pending approval.
 
+[Open the interactive prototype](concept.html). Select a visit, prepare the draft and use “Cambi visita” to change the selection. This single-page study needs JavaScript. It uses example content and does not open a mail app or send anything. Separate secondary pages and live navigation remain outside the prototype.
+
+At 390 × 844 in local Chromium the first service control is at 369 px and the draft action starts at 663 px. All three choices and the schedule fit in the opening. The previous website required a separate Prenota page for the email action. This is a layout measurement, not a measured improvement in bookings.
+
 ## The opening is the service selector
 
 A patient arriving from a gym can compare two €50 certificates, see when the studio is open and start the right request in the same place. Someone following a direct service link goes straight to the matching request.
