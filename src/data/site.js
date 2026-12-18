@@ -3,8 +3,7 @@ const street = 'Viale Abruzzi 66';
 const address = `${street}, Milano`;
 const venue = 'La Studioteca';
 const fridayHours = [
-  { opens: '10:00', closes: '13:00' },
-  { opens: '14:00', closes: '18:30' },
+  { opens: '11:00', closes: '18:00' }, // no lunch break
 ];
 
 export const site = {
@@ -73,7 +72,7 @@ export const booking = {
     { id: 'specialistica', label: 'Visita medica specialistica', short: 'Visita specialistica', price: 'Su richiesta', minutes: 10 },
   ],
   // Demo engine only: opening hours used to generate fake slots (0 = Sunday)
-  mockHours: { days: [1, 2, 3, 4, 5, 6], ranges: [['09:00', '13:00'], ['15:00', '19:00']] },
+  mockHours: { days: [5], ranges: [['11:00', '18:00']] },
 };
 
 // Contact channels that exist (empty fields are left out), shared by Footer and Contatti
